@@ -1,0 +1,2181 @@
+{
+  "info": {
+    "_postman_id": "7d3f9c2e-4b5a-4c8e-9e6a-1f2b3c4d5e6f",
+    "name": "BSNL SCM - Commission, User, Dealer & Plan APIs",
+    "description": "Postman collection generated from the BSNL Sales Channel Management (SCM) React app.\n\nCovers 4 modules:\n1. Commission Configuration (Prepaid FRC/OTF, Postpaid, Landline, Modification, Franchise Add Balance)\n2. User Management (User Creation, Search/Edit, Permissions, Status, Password, Logout)\n3. Dealer Management (Dealer & Franchise Creation, Search/Edit, Status, Hierarchy, MPIN Reset)\n4. Plan & Number Configuration (Plans, Denomination, MNP, Number Series)\n\nFlow note: Most write operations require a two-step OTP flow — call **Send OTP** (with a topic) then **Validate OTP** before the actual mutation. Response bodies use `{ status, message, data }` with a `status` field in the JSON body.\n\nEdit the collection variables (in the Variables tab) to set your session values.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://scmgui.pyrogroup.com"
+    },
+    {
+      "key": "userApi",
+      "value": "https://scmgui.pyrogroup.com/ctopup-user-api"
+    },
+    {
+      "key": "dbApi",
+      "value": "https://scmgui.pyrogroup.com/ctopup-db-api"
+    },
+    {
+      "key": "plansApi",
+      "value": "https://scmgui.pyrogroup.com/ctopup-plans-api"
+    },
+    {
+      "key": "dealerApi",
+      "value": "https://scmgui.pyrogroup.com/ctopup-dealer-api"
+    },
+    {
+      "key": "franchiseApi",
+      "value": "https://scmgui.pyrogroup.com/ctopupfmis-reports-api"
+    },
+    {
+      "key": "hrmsId",
+      "value": "123456"
+    },
+    {
+      "key": "username",
+      "value": "user@bsnl.co.in"
+    },
+    {
+      "key": "msisdn",
+      "value": "98XXXXXXXX"
+    },
+    {
+      "key": "otp",
+      "value": ""
+    },
+    {
+      "key": "zoneId",
+      "value": ""
+    },
+    {
+      "key": "circleId",
+      "value": ""
+    },
+    {
+      "key": "ssaId",
+      "value": ""
+    },
+    {
+      "key": "roleId",
+      "value": "3"
+    },
+    {
+      "key": "status",
+      "value": "1"
+    },
+    {
+      "key": "dob",
+      "value": "1988-01-01"
+    },
+    {
+      "key": "firstName",
+      "value": "Sample"
+    },
+    {
+      "key": "lastName",
+      "value": "User"
+    },
+    {
+      "key": "address",
+      "value": "Sample Address"
+    },
+    {
+      "key": "userIpAddress",
+      "value": "192.168.1.1"
+    },
+    {
+      "key": "oldPassword",
+      "value": ""
+    },
+    {
+      "key": "newPassword",
+      "value": ""
+    },
+    {
+      "key": "operation",
+      "value": "10069"
+    },
+    {
+      "key": "dealerType",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "denomination",
+      "value": ""
+    },
+    {
+      "key": "commissionType",
+      "value": "1"
+    },
+    {
+      "key": "dtype",
+      "value": ""
+    },
+    {
+      "key": "sellerLevel",
+      "value": ""
+    },
+    {
+      "key": "fromAmount",
+      "value": ""
+    },
+    {
+      "key": "toAmount",
+      "value": ""
+    },
+    {
+      "key": "commissionId",
+      "value": ""
+    },
+    {
+      "key": "ctopupMsisdn",
+      "value": ""
+    },
+    {
+      "key": "gstNumber",
+      "value": ""
+    },
+    {
+      "key": "panId",
+      "value": ""
+    },
+    {
+      "key": "aadhaarId",
+      "value": ""
+    },
+    {
+      "key": "sno",
+      "value": ""
+    },
+    {
+      "key": "price",
+      "value": ""
+    },
+    {
+      "key": "planType",
+      "value": ""
+    },
+    {
+      "key": "numberSeries",
+      "value": ""
+    },
+    {
+      "key": "fabSeq",
+      "value": ""
+    },
+    {
+      "key": "srcMsisdn",
+      "value": ""
+    },
+    {
+      "key": "destMsisdn",
+      "value": ""
+    },
+    {
+      "key": "type",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": "456"
+    },
+    {
+      "key": "createdBy",
+      "value": "Channelpay007"
+    },
+    {
+      "key": "cdt",
+      "value": "05-13-2025 14:52:43"
+    },
+    {
+      "key": "mdt",
+      "value": "08-30-2025 12:19:36"
+    },
+    {
+      "key": "passwordChangeDate",
+      "value": "08-28-2025 09:08:50"
+    },
+    {
+      "key": "ipAddress",
+      "value": "172.212.134.200"
+    },
+    {
+      "key": "expiredate",
+      "value": "2025-10-18T14:52:43.068"
+    },
+    {
+      "key": "dealerPermissions",
+      "value": "1"
+    },
+    {
+      "key": "walletPermissions",
+      "value": "1"
+    },
+    {
+      "key": "userPermissions",
+      "value": "1"
+    },
+    {
+      "key": "commissionPermissions",
+      "value": "1"
+    },
+    {
+      "key": "plansNumberpermissions",
+      "value": "1"
+    },
+    {
+      "key": "reportsPermissions",
+      "value": "1"
+    },
+    {
+      "key": "stockCheck",
+      "value": "1"
+    },
+    {
+      "key": "dealerMpinReset",
+      "value": "1"
+    },
+    {
+      "key": "franchiseAddBalance",
+      "value": "1"
+    },
+    {
+      "key": "bulkRecharge",
+      "value": "1"
+    },
+    {
+      "key": "varepReports",
+      "value": "1"
+    },
+    {
+      "key": "userActivityReports",
+      "value": "1"
+    },
+    {
+      "key": "dealerStatus",
+      "value": "1"
+    },
+    {
+      "key": "transactionStatus",
+      "value": "1"
+    },
+    {
+      "key": "topupReversal",
+      "value": "1"
+    },
+    {
+      "key": "simSaleUpload",
+      "value": "1"
+    },
+    {
+      "key": "simInventory",
+      "value": "1"
+    },
+    {
+      "key": "pendingClearence",
+      "value": "1"
+    },
+    {
+      "key": "inReconsilation",
+      "value": "1"
+    },
+    {
+      "key": "mobileApp",
+      "value": "1"
+    },
+    {
+      "key": "deferredCommission",
+      "value": "1"
+    },
+    {
+      "key": "cbp",
+      "value": "1"
+    },
+    {
+      "key": "simUpgrade",
+      "value": "1"
+    },
+    {
+      "key": "mnp",
+      "value": "1"
+    },
+    {
+      "key": "frcStv",
+      "value": "1"
+    },
+    {
+      "key": "bulk_purge",
+      "value": "1"
+    },
+    {
+      "key": "e_auction",
+      "value": "1"
+    },
+    {
+      "key": "denominations",
+      "value": "1"
+    },
+    {
+      "key": "prepaidCommissions",
+      "value": "1"
+    },
+    {
+      "key": "postpaidCommissions",
+      "value": "1"
+    },
+    {
+      "key": "landlineCommissions",
+      "value": "1"
+    },
+    {
+      "key": "FOSCreation",
+      "value": "1"
+    },
+    {
+      "key": "adjustment_type",
+      "value": "1"
+    },
+    {
+      "key": "adjustment_amount",
+      "value": "2000"
+    },
+    {
+      "key": "wallet_type",
+      "value": "1"
+    },
+    {
+      "key": "gui_user",
+      "value": "Surya@324"
+    },
+    {
+      "key": "remarks",
+      "value": "testing"
+    }
+  ],
+  "item": [
+    {
+      "name": "Commission Configuration",
+      "item": [
+        {
+          "name": "Prepaid Commission (FRC & OTF)",
+          "item": [
+            {
+              "name": "Validate OTP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/validateOtp?otp={{otp}}&operation=10069&msisdn={{msisdn}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Save Commission Config (FRC)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/saveCommissionConfig",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"commissionId\": 3,\n   // \"rechargePlanId\": 888040, \"circleID\": 1,\n    \"circleId\": 1,\n    \"sellerCommission\": 1.0,\n    \"fraCommission\": 0.5,\n    \"subCommission\": 0.2,\n    \"tds\": 1.2,\n    \"cdt\": null,\n    \"mdt\": null,\n    \"updateGuiUser\": \"raghureddy@gmail.com\",\n    \"createdGuiUser\": \"raghureddy@gmail.com\",\n    \"ip\": \"172.22.9.73\",\n    \"categoryId\": 1,\n    \"masterCategoryId\": 2,\n    \"dtype\": 1,// 1-M ,2 N ,3 MN\n    \"denomination\": 49,\n    \"commissionType\": 1, // 1 - FRC, 2 - OTF\n    \"status\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "Save Multiple Commission Config (All Circulation)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/savemultipleCommissionConfig?zoneId=0",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"masterCategoryId\": \"{{masterCategoryId}}\",\n  \"circleId\": \"{{circleId}}\",\n  \"sellerCommission\": \"{{sellerCommission}}\",\n  \"fraCommission\": \"{{fraCommission}}\",\n  \"subCommission\": \"{{subCommission}}\",\n  \"tds\": \"{{tds}}\",\n  \"denomination\": \"{{denomination}}\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"commissionType\": \"{{commissionType}}\",\n  \"dtype\": \"{{dtype}}\",\n  \"createdGuiUser\": \"{{username}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": []
+            },
+            {
+              "name": "Save Multiple Commission Config (Zone)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/savemultipleCommissionConfig?zoneId={{zoneId}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"masterCategoryId\": \"{{masterCategoryId}}\",\n  \"circleId\": \"{{circleId}}\",\n  \"sellerCommission\": \"{{sellerCommission}}\",\n  \"fraCommission\": \"{{fraCommission}}\",\n  \"subCommission\": \"{{subCommission}}\",\n  \"tds\": \"{{tds}}\",\n  \"denomination\": \"{{denomination}}\",\n  \"categoryId\": \"{{categoryId}}\",\n  \"commissionType\": \"{{commissionType}}\",\n  \"dtype\": \"{{dtype}}\",\n  \"createdGuiUser\": \"{{username}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": []
+            }
+          ]
+        },
+        {
+          "name": "Postpaid Commission",
+          "item": [
+            {
+              "name": "Validate OTP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/validateOtp?otp={{otp}}&operation=10069&msisdn={{msisdn}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Postpaid Commission Config",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/postpaidCommissionConfig",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"commissionId\": 2,\n    \"circleId\": 2,\n    \"actualCommission\": 2.6,\n    \"sellerLevel\": 2,\n    \"retailerCommission\": 0.5,\n    \"fraCommission\": 1.2,\n    \"subFraCommission\": 1.0,\n    \"tdsAmount\": 0.5,\n    \"cdt\": \"\",\n    \"mdt\": \"\",\n    \"updateGuiUser\": \"\",\n    \"createdGuiUser\": \"pavankalyan324@gmail.com\",\n    \"ip\": \"172.22.9.73\",\n    \"categoryId\": 2,\n    \"zoneId\": 4,\n    \"dtype\": 1//1-M,2 N, 3 MN\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Landline Commission",
+          "item": [
+            {
+              "name": "Validate OTP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/validateOtp?otp={{otp}}&operation=10069&msisdn={{msisdn}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Landline Commission Config",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/landlineCommissionConfig",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"commissionId\": 1,\n    \"circleId\": 19,\n    \"commissionAmount\": 25,\n    \"fromAmount\": 14,\n    \"toAmount\": 25.3,\n    \"sellerLevel\": 3,\n    \"retailerCommission\": 3.6,\n    \"fraCommission\": 5.6,\n    \"subFraCommission\": 5.6,\n    \"tdsAmount\": 5.0,\n    //cdt\n    // mdt;\n    //\tupdateGuiUser;\n    \"createdGuiUser\": \"raghureddy@gmail.com\",\n    //ip;\n    \"categoryId\": 1,\n    \"zoneId\": 1,\n    \"dtype\": 1 //1-M ,2-N ,3-MN\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Commission Modification (Search & Edit)",
+          "item": [
+            {
+              "name": "Fetch Prepaid FRC Commission",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/fetchCommission?denomination={{denomination}}&circleId={{circleId}}&categoryId={{categoryId}}&commissionType=1&username={{username}}&dtype={{dtype}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Fetch Prepaid OTF Commission",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/fetchPrepaidOTFCommission?denomination={{denomination}}&circleId={{circleId}}&categoryId={{categoryId}}&commissionType={{commissionType}}&username={{username}}&dtype={{dtype}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Fetch Postpaid Commission",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/fetchPostpaidCommission?circleId={{circleId}}&category={{categoryId}}&sellerLevel={{sellerLevel}}&username={{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Fetch Landline Commission",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/fetchLandlineCommission",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"commissionId\": 451704,\n    \"circleId\": 1,\n   // \"commissionAmount\": 35,\n    \"fromAmount\": 100,\n    \"toAmount\": 550,\n    \"sellerLevel\": 3,\n    //\"retailerCommission\": 3.6,\n    \"fraCommission\": 6.1,\n    \"subFraCommission\": 4.2,\n    \"tdsAmount\": 3.6,\n    //cdt\n    // mdt;\n    \"updateGuiUser\":\"raghureddy@gmail.com\",\n    \"createdGuiUser\": \"raghureddy@gmail.com\",\n    //ip;\n    \"categoryId\": 1,\n    \"zoneId\": 3,\n    \"dtype\": 1, //1-M ,2-N ,3-MN\n    \"guiUsername\":\"raghureddy@gmail.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "Validate OTP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/validateOtp?otp={{otp}}&operation=10069&msisdn={{msisdn}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Update Commission Config",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/updateCommissionConfig",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"commissionId\": 1,\n    \"rechargePlanId\": 888040,\n    \"circleId\": 1,\n    \"sellerCommission\": 1.5,\n    \"fraCommission\": 0.9,\n    \"subCommission\": 0.7,\n    \"tds\": 2.2,\n    // \"cdt\": null,\n    // \"mdt\": null,\n    \"updateGuiUser\": \"824773\",\n    \"createdGuiUser\": \"824773\",\n    \"ip\": \"172.22.9.73\",\n    \"categoryId\": 1,\n    \"masterCategoryId\": 2,\n    \"dtype\": 1,// 1-M ,2 N ,3 MN\n    \"denomination\": 40,\n    \"commissionType\": 1, // 1 - FRC, 2 - OTF\n    \"status\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "Update Postpaid Commission",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/updatePostpaidCommission",
+                "body": {
+                  "mode": "raw",
+                  "raw": "\n{\n   \"commissionId\": 2,\n    \"circleId\": 2,\n    \"actualCommission\": 5.6,\n    \"sellerLevel\": 2,\n    \"retailerCommission\": 1.0,\n    \"fraCommission\": 1.0,\n    \"subFraCommission\": 0.5,\n    \"tdsAmount\": 1.0,\n   // \"cdt\": 2025-02-25T12:57:00.230777014,\n    \"mdt\": \"\",\n    \"updateGuiUser\": \"pavankalyan324@gmail.com\",\n    \"createdGuiUser\": \"pavankalyan324@gmail.com\",\n    \"ip\": \"172.22.9.73\",\n    \"categoryId\": 2,\n    \"zoneId\": 3,\n    \"dtype\": 1//1-M,2 N, 3 MN   \n}\n\n//  \"actualCommission\": 2.6,\n//         \"capability\": 1,\n//         \"category\": 2,\n//         \"cdt\": \"2025-02-25T12:57:00.230777014\",\n//         \"circleID\": 2,\n//         \"commissionID\": \"2\",\n//         \"commissionType\": 0,\n//         \"fraCommission\": 1.2,\n//         \"guiUser\": \"pavankalyan324@gmail.com\",\n//         \"ipAddress\": \"0:0:0:0:0:0:0:1\",\n//         \"modifyDate\": \"2025-02-25T12:57:00.230777014\",\n//         \"remarks\": \"Commission configuration for postpaid plans\",\n//         \"retailerCommission\": 0.5,\n//         \"sellerLevel\": 2,\n//         \"status\": 1,\n//         \"subCommission\": 1,\n//         \"tdsAmount\": 0.5,\n//         \"updateGuiUser\": \"pavankalyan324@gmail.com\",\n//         \"zoneID\": 4",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "Update Landline Commission",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/updateLandlineCommission",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"commissionId\": 1,\n    \"circleId\": 19,\n    \"commissionAmount\": 35,\n    \"fromAmount\": 14,\n    \"toAmount\": 25.3,\n    \"sellerLevel\": 3,\n    \"retailerCommission\": 3.6,\n    \"fraCommission\": 2.6,\n    \"subFraCommission\": 1.6,\n    \"tdsAmount\": 5.0,\n    //cdt\n    // mdt;\n    \"updateGuiUser\":\"raghureddy@gmail.com\",\n    \"createdGuiUser\": \"raghureddy@gmail.com\",\n    //ip;\n    \"categoryId\": 1,\n    \"zoneId\": 1,\n    \"dtype\": 2 //1-M ,2-N ,3-MN\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "Delete Commission Config",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/deleteCommissionConfig?commissionId={{commissionId}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Delete Postpaid Commission",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/deletePostpaidCommission?commissionId={{commissionId}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Delete Landline Commission",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/deleteLandlineCommission?commissionId={{commissionId}}"
+              },
+              "item": []
+            }
+          ]
+        },
+        {
+          "name": "Franchise Add Balance",
+          "item": [
+            {
+              "name": "Franchise Add Balance Transactions",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopupfmis-reports-api/ctopup-franchise-gui/franchiseAddBalanceTransactions?circle={{circleId}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Validate OTP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/validateOtp?otp={{otp}}&operation=10069&msisdn={{msisdn}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Approve Franchise Add Balance",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopupfmis-reports-api/ctopup-franchise-gui/franchiseAddBalance/approve",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fabSeqList\": [\"{{fabSeq}}\"],\n  \"actionUser\": \"{{username}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": []
+            },
+            {
+              "name": "Reject Franchise Add Balance",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopupfmis-reports-api/ctopup-franchise-gui/franchiseAddBalance/reject",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fabSeqList\": [\"{{fabSeq}}\"],\n  \"actionUser\": \"{{username}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "User Management",
+      "item": [
+        {
+          "name": "OTP & Master Data",
+          "item": [
+            {
+              "name": "Validate OTP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/validateOtp?otp={{otp}}&operation=10069&msisdn={{msisdn}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Get Zones",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/zones"
+              },
+              "item": []
+            },
+            {
+              "name": "Get Zone Based Circles",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/zonebasedcircles?zoneId={{zoneId}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Get Circles Info (by HRMS)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/getCirclesInfo?hrmsId={{hrmsId}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Get Circles",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/circles"
+              },
+              "item": []
+            },
+            {
+              "name": "Get SSAs (by Circle)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/ssas?circleId={{circleId}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Fetch Username",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/fetchusername?username={{username}}"
+              },
+              "item": []
+            }
+          ]
+        },
+        {
+          "name": "User Creation",
+          "item": [
+            {
+              "name": "Create User",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/usercreation",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"userId\": \"456\",\n    \"hrmsId\": \"456\",\n    \"username\": \"Scmchannelpay008\",\n    \"mobileNumber\": \"8500123007\",\n    \"createdBy\": \"Channelpay007\",\n    \"updatedBy\": null,\n    \"firstName\": \"test\",\n    \"lastName\": \"test\",\n    \"address\": \"hyderabad\",\n    \"status\": 1,\n    \"cdt\": \"05-13-2025 14:52:43\",\n    \"mdt\": \"08-30-2025 12:19:36\",\n    \"roleId\": 6,\n    \"passwordChangeDate\": \"08-28-2025 09:08:50\",\n    \"ssaId\": 20,\n    \"circleId\": 1,\n    \"dob\": \"2000-01-26\",\n    \"password\": \"jC/rN//784H5NxtpeXzz2Q\",\n    \"ipAddress\": \"172.212.134.200\",\n    \"expiredate\": \"2025-10-18T14:52:43.068\",\n    \"userIpAddress\": \"14.194.40.178\",\n    \"loginStatus\": \"1\",\n    \"zoneId\": 3,\n    \"roleName\": null,\n    \"permissions\": {\n        \"roleId\": 6,\n        \"username\": \"Scmchannelpay008\",\n        \"hrmsId\": \"456\",\n        \"roleName\": null,\n        \"dealerPermissions\": 1,\n        \"walletPermissions\": 1,\n        \"userPermissions\": 1,\n        \"commissionPermissions\": 1,\n        \"plansNumberpermissions\": 1,\n        \"reportsPermissions\": 1,\n        \"stockCheck\": 1,\n        \"dealerMpinReset\": 1,\n        \"franchiseAddBalance\": 1,\n        \"bulkRecharge\": 1,\n        \"varepReports\": 1,\n        \"userActivityReports\": 1,\n        \"dealerStatus\": 1,\n        \"cdt\": \"05-13-2025 14:52:43\",\n        \"mdt\": \"08-30-2025 12:19:36\",\n        \"createdBy\": \"Channelpay007\",\n        \"updatedBy\": null,\n        \"ipAddress\": null,\n        \"transactionStatus\": 1,\n        \"topupReversal\": 1\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "User Fetch & Search",
+          "item": [
+            {
+              "name": "Fetch User (by UserName)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/getUser/{{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Get User by HRMS & Username",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/getUserwithHrmsIdandUsername?hrmsId={{hrmsId}}&username={{username}}&guiUsername={{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Modify User",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/modifyUser",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"userId\": \"002\",\n    \"hrmsId\": \"002\",\n    \"username\": \"Srinivas\",\n    \"mobileNumber\": \"9491233130\",\n    \"createdBy\": \"SuperAdmin\",\n    \"updatedBy\": \"SuperAdmin\",\n    \"firstName\": \"Srinivas\",\n    \"lastName\": \"Yasala\",\n    \"address\": \"Galaxy\",\n    \"status\": 1,\n    \"cdt\": null,\n    \"mdt\": null,\n    \"roleId\": 6,\n    \"passwordChangeDate\": \"2026-05-18T10:27:04.717200093\",\n    \"ssaId\": 246,\n    \"circleId\": 19,\n    \"dob\": \"2000-01-01\",\n    \"password\": \"zJsNzc3LTfzELBMB4juFqw\",\n    \"ipAddress\": \"172.12.5.134\",\n    \"expiredate\": \"3000-04-25T00:00:00\",\n    \"userIpAddress\": \"172.22.9.10,192.168.1.15,172.12.5.133,172.12.5.134,172.44.0.198\",\n    \"loginStatus\": \"1\",\n    \"zoneId\": 1,\n    \"roleName\": null,\n    \"loginTime\": null,\n    \"logoutTime\": null,\n    \"dateOfDeletion\": null,\n    \"permissions\": {\n        \"roleId\": 6,\n        \"username\": \"Srinivas\",\n        \"hrmsId\": \"002\",\n        \"roleName\": null,\n        \"dealerPermissions\": 1,\n        \"walletPermissions\": 1,\n        \"userPermissions\": 1,\n        \"commissionPermissions\": 1,\n        \"plansNumberpermissions\": 1,\n        \"reportsPermissions\": 1,\n        \"stockCheck\": 1,\n        \"dealerMpinReset\": 1,\n        \"franchiseAddBalance\": 1,\n        \"bulkRecharge\": 1,\n        \"varepReports\": 1,\n        \"userActivityReports\": 1,\n        \"dealerStatus\": 1,\n        \"cdt\": null,\n        \"mdt\": null,\n        \"createdBy\": \"SuperAdmin\",\n        \"updatedBy\": \"SuperAdmin\",\n        \"ipAddress\": null,\n        \"transactionStatus\": 1,\n        \"topupReversal\": 1,\n        \"simSaleUpload\": 1,\n        \"simInventory\": 1,\n        \"pendingClearence\": 1,\n        \"inReconsilation\": 1,\n        \"mobileApp\": 1\n    }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Permissions & Status",
+          "item": [
+            {
+              "name": "Get User Permission",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/getUserPermissionwithHrmsIdandUsername?hrmsId={{hrmsId}}&username={{username}}&guiUsername={{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Modify Permissions",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/modifyPermissions?guiUser={{username}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n        \"id\": null,\n          \"roleId\": 6,\n        \"username\": \"raghureddy@gmail.com\",\n        \"hrmsId\": \"824773\",\n        \"roleName\": null,\n       // \"dealerPermissions\": 1,\n       // \"walletPermissions\": 1,\n       // \"userPermissions\": 1,\n       // \"commissionPermissions\": 1,\n      //  \"plansNumberpermissions\": 1,\n      //  \"reportsPermissions\": 1,\n        \"stockCheck\": 1,\n        //\"dealerMpinReset\": 1,\n       // \"franchiseAddBalance\": 1,\n      //  \"bulkRecharge\": 1,\n       // \"varepReports\": 1,\n       // \"userActivityReports\": 1,\n       // \"dealerStatus\": 1,\n       // \"cdt\": \"02-10-2025 10:32:17\",\n       // \"mdt\": \"02-10-2025 10:32:17\",\n       // \"createdBy\": \"824773\",\n       // \"updatedBy\": \"\",\n        //\"ipAddress\": null,\n       // \"transactionStatus\": 1,\n       // \"topupReversal\": 1\n    \n        \"dealerPermissions\": 1,\n        \"walletPermissions\": 1,\n        \"userPermissions\": 1,\n        \"commissionPermissions\": 1,\n        \"plansNumberpermissions\": 1,\n        \"reportsPermissions\": 1,\n        \n        \"dealerMpinReset\": 1,\n        \"franchiseAddBalance\": 1,\n        \"bulkRecharge\": 1,\n        \"varepReports\": 1,\n        \"userActivityReports\": 1,\n        \"dealerStatus\": 1,\n        //\"cdt\": \"02-05-2025 18:42:35\",\n        //\"mdt\": \"02-05-2025 18:42:35\",\n        \"createdBy\": \"\",\n        \"updatedBy\": \"\",\n        \"ipAddress\": \"172.22.9.73\",\n        \"transactionStatus\": 1,\n        \"topupReversal\": 1\n    }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "User Status Check",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/userStatusCheck?username={{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Change User Status",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/userStatusChangewithHrmsIdandUsername?hrmsId={{hrmsId}}&username={{username}}&guiUsername={{username}}&status={{status}}"
+              },
+              "item": []
+            }
+          ]
+        },
+        {
+          "name": "Password & Logout",
+          "item": [
+            {
+              "name": "Change Password",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/changePassword",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n    \n    \"hrmsid\":\"78965\",\n    \"username\":\"rajashekar@123\",\n\t\"operation\":\"CHANGE_PASSWORD\",//FORGET_PASSWORD //CHANGE_PASSWORD  no need to send old_password field\n\t\"oldPassword\":\"rrUWO0\",\n\t\"newPassword\":\"Vishnu@12345\"\n    \n}\n\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "Logout",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/scmlogout?username={{username}}"
+              },
+              "item": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dealer Management",
+      "item": [
+        {
+          "name": "Master Data & OTP",
+          "item": [
+            {
+              "name": "Validate OTP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/validateOtp?otp={{otp}}&operation=10069&msisdn={{msisdn}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Get Dealer Type",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/dealerType"
+              },
+              "item": []
+            },
+            {
+              "name": "Get Category",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/getCategory"
+              },
+              "item": []
+            },
+            {
+              "name": "Get Category by Dealer",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/getCategoryByDealer/{{dealerType}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Get Franchise",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/franchise?msisdn={{franchiseMsisdn}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Get SubFranchise",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/subFranchise?msisdn={{subFranchiseMsisdn}}"
+              },
+              "item": []
+            }
+          ]
+        },
+        {
+          "name": "Dealer Creation",
+          "item": [
+            {
+              "name": "Create Dealer",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    //\"dealerId\": \"123456\",\n    \"firstName\": \"Jithu Reddy\",\n    \"lastName\": \"Gondhi\",\n    \"houseNumber\": \"589-69/85\",\n    \"emailId\": \"raghuredd@gamil.com\",\n    //\"franchiseMsisdn\": \"\",\n    //\"subFranchiseMsisdn\": \"\",\n    \"ctopupMsisdn\": \"8247635297\",\n    \"iccidNumber\": 12344568456,\n    \"mobile\": \"8247765297\",\n    \"dob\": \"18-03-1994\",\n    \"address\": \"palem Kothakota\",\n    \"pincode\": \"509131\",\n    \"dealerType\": 1,\n    //\"dealerLevel\": 3,\n     //\"parentDealerId\": 0,\n    // \"cdt\": \"2024-01-25T12:34:56\",\n    \"createdBy\": \"raghureddy@gmail.com\", //raghureddy@gmail.com\n    //\"mdt\": \"2024-01-25T12:34:56\",\n    //\"updatedBy\": \"\",\n    \"status\": 1,\n    \"circleId\": 2,\n    \"ssaId\": 24,\n    \"category\": 1,\n    \"ipAddress\": \"172.22.9.73\",\n    \"aadhaarId\": \"459408956259\",\n    \"panId\": \"LOKPR8148D\",\n    \"zoneId\": 3\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/createDealer",
+                "description": "Multipart: 'dealer' = JSON blob of: {   \"firstName\": \"{{firstName}}\",   \"createdBy\": \"{{username}}\",   \"lastName\": \"{{lastName}}\",   \"houseNumber\": \"{{houseNumber}}\",   \"iccidNumber\": \"{{iccidNumber}}\",   \"ctopupMsisdn\": \"{{ctopupMsisdn}}\",   \"mobile\": \"{{msisdn}}\",   \"dob\": \"{{dob}}\",   \"address\": \"{{address}}\",   \"pincode\": \"{{pincode}}\",   \"dealerType\": \"{{dealerType}}\",   \"circleId\": \"{{circleId}}\",   \"emailId\": \"{{emailId}}\",   \"aadhaarId\": \"{{aadhaarId}}\",   \"panId\": \"{{panId}}\",   \"ssaId\": \"{{ssaId}}\",   \"category\": \"{{category}}\",   \"franchiseMsisdn\": \"{{franchiseMsisdn}}\",   \"subFranchiseMsisdn\": \"{{subFranchiseMsisdn}}\",   \"gstNumber\": \"{{gstNumber}}\",   \"tds\": \"{{tds}}\",   \"tdsCategory\": \"{{tdsCategory}}\",   \"panFromDate\": \"{{panFromDate}}\",   \"panToDate\": \"{{panToDate}}\" }"
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Dealer Search & Edit",
+          "item": [
+            {
+              "name": "Fetch Dealer",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/fetchDealer?mobile={{msisdn}}&gui_username={{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Fetch Dealer Data",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/fetchDealerData?msisdn={{msisdn}}&gui_username={{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Update Dealer",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/updateDealer",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"dealerId\": 123654,\n    \"dealerCode\": \"BH-Hajipur-123654\",\n    \"firstName\": \"RaghU reddy\",\n    \"lastName\": \"gondhi\",\n    \"houseNumber\": \"2-18,7/56\",\n    \"ctopupMsisdn\": \"9848068982\",\n    // \"iccidNumber\": 21344568595,\n    \"mobile\": \"9848068982\",\n    \"dob\": \"13-07-2000\",\n     //\"franchise_id\": \"0\",\n    //\"subFranchiseId\": \"0\",\n    \"address\": \"khanapur,wanaparthy\",\n    \"pincode\": \"509131\",\n     \"dealerType\": 1,\n     \"dealerLevel\": 1,\n    \"parentDealerId\": 0,\n    //  \"cdt\": \"11-29-2024 15:44:46\",\n    \"createdBy\": \"raghureddy@gmail.com\",\n    //  \"mdt\": null,\n    \"updatedBy\": \"raghureddy@gmail.com\",\n     \"status\": 1,\n     \"emailId\": \"raghureddy198@gamil.com\",\n    \"aadhaarId\": \"459408956259\",\n     \"circleId\": 2,\n     \"ssaId\": 24,\n     \"category\": 1,\n    \"panId\": \"LOKPR8148D\",\n       \"hierarchyCode\": \":123654:0:\",\n    \"ipAddress\": \"172.22.9.73\",\n      \"mPin\": \"rm+hmfIN7YM\",\n      \"oldMpin\": null,\n     \"zoneId\": 3,\n    \"mpinCount\": 0,\n     \"loginStatus\": \"ACTIVE\"\n}\n\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "Check Dealer by PAN",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/checkDealerByPan?panId={{panId}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Check Dealer by Aadhaar",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/checkDealerByAadhar?aadharId={{aadhaarId}}"
+              },
+              "item": []
+            }
+          ]
+        },
+        {
+          "name": "Dealer Tree / Status / Hierarchy / MPIN",
+          "item": [
+            {
+              "name": "Dealer List",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/dealerList?msisdn={{msisdn}}&username={{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Fetch Dealer (by MSISDN)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/dealer/{{msisdn}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Dealer Status Check",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/dealerStatusCheck?msisdn={{msisdn}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Change Dealer Status",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/dealerStatusChange?msisdn={{msisdn}}&username={{username}}&status={{status}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Purge Dealer",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/purgeDealer?msisdn={{msisdn}}&username={{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Dealer With Mobile (Source)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/dealerWithMobile?msisdn={{srcMsisdn}}&guiUsername={{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Dealer With Mobile (Dest)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/dealerWithMobile?msisdn={{destMsisdn}}&guiUsername={{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Change Dealer Hierarchy",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/changeDealerHierarchy?srcMsisdn={{srcMsisdn}}&parentMsisdn={{destMsisdn}}&guiUsername={{username}}&type={{type}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Reset Dealer MPIN",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-dealer-api/ctopup-dealer-api/resetMpin?msisdn={{msisdn}}&username={{username}}"
+              },
+              "item": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Plan & Number Configuration",
+      "item": [
+        {
+          "name": "Master Data & OTP",
+          "item": [
+            {
+              "name": "Validate OTP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/validateOtp?otp={{otp}}&operation=10069&msisdn={{msisdn}}"
+              },
+              "item": []
+            }
+          ]
+        },
+        {
+          "name": "Denomination Configuration",
+          "item": [
+            {
+              "name": "Fetch Recharge Plan",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/rechargePlan?price={{price}}&circleId={{circleId}}&planType={{planType}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Save Denomination",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/saveDenomination",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n\"rechargePlanName\": \"Standard Plan\",\n  \"planType\":2,\n  \"price\":49,\n // \"validityDesc\": \"9 days\",\n  \"validity\": 9,\n  \"description\": \"This is a standard recharge plan for talktime services.\",\n  \"bundleName\": \"Basic Bundle\",\n  \"bucketId\": \"BUCKET002\",\n  \"faceValue\": 1.3,\n  \"netValue\": 3.2,\n  \"cardGroup\": \"SIM\",\n  \"varepGroup\":\"Bsnl\",\n  \"varepDenom\": 2.0,\n  \"circleId\": 1,\n  \"createdBy\":\"raghureddy@gmail.com\",\n  \"updatedBy\":\"raghureddy@gmail.com\",\n  \"vasDenom\": 2.0\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "Save Multiple Denominations (Zone 0)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/saveMultipleDenominations?zoneId=0",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rechargePlanName\": \"{{rechargePlanName}}\",\n  \"planType\": \"{{planType}}\",\n  \"price\": \"{{price}}\",\n  \"createdBy\": \"{{username}}\",\n  \"validity\": \"{{validity}}\",\n  \"description\": \"{{description}}\",\n  \"bundleName\": \"{{bundleName}}\",\n  \"bucketId\": \"{{bucketId}}\",\n  \"faceValue\": \"{{faceValue}}\",\n  \"netValue\": \"{{netValue}}\",\n  \"cardGroup\": \"{{cardGroup}}\",\n  \"varepDenom\": \"{{varepDenom}}\",\n  \"circleId\": \"{{circleId}}\",\n  \"vasDenom\": \"{{vasDenom}}\",\n  \"varepGroup\": \"{{varepGroup}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": []
+            },
+            {
+              "name": "Save Multiple Denominations (Zone)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-plans-api/ctopup-product-api/saveMultipleDenominations?zoneId={{zoneId}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rechargePlanName\": \"{{rechargePlanName}}\",\n  \"planType\": \"{{planType}}\",\n  \"price\": \"{{price}}\",\n  \"createdBy\": \"{{username}}\",\n  \"validity\": \"{{validity}}\",\n  \"description\": \"{{description}}\",\n  \"bundleName\": \"{{bundleName}}\",\n  \"bucketId\": \"{{bucketId}}\",\n  \"faceValue\": \"{{faceValue}}\",\n  \"netValue\": \"{{netValue}}\",\n  \"cardGroup\": \"{{cardGroup}}\",\n  \"varepDenom\": \"{{varepDenom}}\",\n  \"circleId\": \"{{circleId}}\",\n  \"vasDenom\": \"{{vasDenom}}\",\n  \"varepGroup\": \"{{varepGroup}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": []
+            }
+          ]
+        },
+        {
+          "name": "MNP Configuration",
+          "item": [
+            {
+              "name": "Find MNP Data",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/findMnpData?msisdn={{msisdn}}&username={{username}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Save MNP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/savemnp",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"msisdn\":\"6300578954\",\n    \"circleId\":19,\n    \"recipientNo\":9874561241564,\n    \"username\":\"raghureddy@gmail.com\",\n    \"zoneId\":1\n\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "Modify MNP Data",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/modifyMnpData",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"mnpId\":11,\n    \"msisdn\":\"6300578954\",\n    \"circleId\":19,\n    \"recipientNo\":93241564,\n    \"username\":\"raghureddy@gmail.com\",\n    \"zoneId\":1\n\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "Delete MNP",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/deleteMnp?msisdn={{msisdn}}&username={{username}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"msisdn\": \"{{msisdn}}\",\n  \"recipientNo\": 142,\n  \"circleId\": \"{{circleId}}\",\n  \"username\": \"{{username}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": []
+            }
+          ]
+        },
+        {
+          "name": "Number Series Configuration",
+          "item": [
+            {
+              "name": "Get Number Series",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/getnumberseries?username={{username}}&series={{numberSeries}}"
+              },
+              "item": []
+            },
+            {
+              "name": "Add Number Series",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/addnumberseries?username={{username}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"circleId\": \"{{circleId}}\",\n  \"numberSeries\": \"{{numberSeries}}\",\n  \"numberSeriesId\": \"{{numberSeriesId}}\",\n  \"inId\": 1,\n  \"username\": \"{{username}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": []
+            },
+            {
+              "name": "Save Number Series (Edit)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/saveNumberSeries",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n\"zoneId\":3,\n\"circleId\":2,\n//\"seqNo\":6447,\n\"numberSeries\":\"85011\",\n\"username\":\"raghureddy@gmail.com\",\n\"inId\":1234\n\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": [],
+              "response": [
+                {
+                  "name": "OK - 200",
+                  "originalRequest": null,
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+                  "id": null
+                }
+              ]
+            },
+            {
+              "name": "Edit Number Series",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/editnumberseries?username={{username}}",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numberSeries\": \"{{numberSeries}}\",\n  \"inId\": \"{{inId}}\",\n  \"circleId\": \"{{circleId}}\",\n  \"username\": \"{{username}}\",\n  \"numberSeriesId\": \"{{numberSeriesId}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "item": []
+            },
+            {
+              "name": "Purge Number Series",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "https://scmgui.pyrogroup.com/ctopup-db-api/masterdata-db-api/purgenumberseries?username={{username}}&series={{numberSeries}}"
+              },
+              "item": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wallet Management",
+      "item": [
+        {
+          "name": "Wallet Adjustment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "https://scmgui.pyrogroup.com/ctopup-stock-api/stock-api/walletAdjustment",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\"dlr_msisdn\":\"1234567890\",//9632587419 9632587418\n\"adjustment_type\":1,\n\"adjustment_amount\":2000,\n\"wallet_type\":1,\n\"gui_user\":\"Surya@324\",\n\"remarks\":\"testing\"\n}\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "item": [],
+          "response": [
+            {
+              "name": "OK - 200",
+              "originalRequest": null,
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": 200,\n  \"message\": \"SUCCESS\",\n  \"data\": {}\n}",
+              "id": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

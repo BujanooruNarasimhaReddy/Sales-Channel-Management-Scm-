@@ -1,0 +1,25 @@
+{
+  "DealerUrl": "https://scmgui.pyrogroup.com/ctopup-dealer-api",
+  "WalletUrl": "https://scmgui.pyrogroup.com/ctopup-wallet-api",
+  "Userurl": "https://scmgui.pyrogroup.com/ctopup-user-api",
+  "Plansurl": "https://scmgui.pyrogroup.com/ctopup-plans-api",
+  "Transactionurl": "https://scmgui.pyrogroup.com/ctopup-recharge-api",
+  "Reconcillationurl": "https://scmgui.pyrogroup.com/ctopup-reconciliation-api",
+  "Postpaidurl": "https://scmgui.pyrogroup.com/ctopup-api-postpaid",
+  "LandlineUrl": "https://scmgui.pyrogroup.com/ctopup-api-landline",
+  "baseurlotp": "https://scmgui.pyrogroup.com/ctopup-db-api",
+  "StockUrl": "https://scmgui.pyrogroup.com/ctopup-stock-api",
+  "SimUrl": "https://scmgui.pyrogroup.com/ctopup-api-cymn",
+  "Appuserurl": "https://scmgui.pyrogroup.com/ctopup-api-bsnl-user-app",
+  "Franchiseurl": "https://scmgui.pyrogroup.com/ctopupfmis-reports-api",
+  "EAuction": "https://scmgui.pyrogroup.com/ctopup-api-eauction",
+  "Mnpurl": "https://scmcommissions.pyrogroup.com/ctopup-api-mnp-commission",
+  "Cbpurl": "https://scmcommissions.pyrogroup.com/ctopup-api-cbp-commission",
+  "Frcurl": "https://scmcommissions.pyrogroup.com/ctopup-api-frc-stv-commission",
+  "Deferredurl": "https://scmcommissions.pyrogroup.com/ctopup-api-deferred-commission",
+  "SimUpgradeurl": "https://scmcommissions.pyrogroup.com/ctopup-api-sim-upgrade-commission",
+  "CAFurl": "https://scmcommissions.pyrogroup.com/ctopup-api-postpaid-caf-commission",
+  "DataMigrationUrl": "https://scmgui.pyrogroup.com/ctopup-data-migration",
+  "FOSurl":"https://scmcommissions.pyrogroup.com/ctopup-api-fos-commission"
+
+}

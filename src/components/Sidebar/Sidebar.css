@@ -1,0 +1,488 @@
+/* ==========================================================
+   SCM AUTHENTICATED APP SIDEBAR (MODERN, RESPONSIVE & FIXED DESIGN)
+   ========================================================== */
+
+.sidebar-container {
+  height: 100% !important;
+  width: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background-color: #ffffff;
+  padding: 12px 8px 30px 8px;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+  transition: background-color 0.25s ease;
+}
+
+/* Custom Scrollbar for Sidebar */
+.sidebar-container::-webkit-scrollbar {
+  width: 4px !important;
+}
+
+.sidebar-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-container::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+}
+
+.sidebar-container:hover::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+}
+
+/* Main Sidebar List */
+.sidebar_multi_li {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+.sidebar_multi_li ul,
+.sidebar_multi_li li {
+  list-style: none !important;
+  text-decoration: none !important;
+}
+
+/* Individual Sidebar Menu Item (Row) */
+.sidebar_multi_li > ul.nav-item {
+  margin: 3px 0 !important;
+  padding: 0 !important;
+  border-radius: 8px;
+  width: 100% !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+/* Parent LI: Must be flex-wrap: wrap so submenus drop vertically underneath! */
+.sidebar_multi_li > ul.nav-item > li,
+.sidebar_multi_li > ul.nav-item > li.d-flex {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  padding: 9px 12px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  color: #334155 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  transition: background-color 0.18s ease, color 0.18s ease !important;
+  user-select: none !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  cursor: pointer !important;
+}
+
+/* Lead Icon in Menu Item (Home, Dealer, Wallet, etc.) */
+.sidebar_multi_li > ul.nav-item > li > svg:first-child,
+.sidebar_multi_li > ul.nav-item > li > .svg-inline--fa:first-child,
+.home-icon,
+.delaer-icon {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  margin: 0 10px 0 0 !important;
+  flex-shrink: 0 !important;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.sidebar_multi_li > ul.nav-item > li > svg:first-child path {
+  stroke: #64748b;
+  transition: all 0.2s ease;
+}
+
+/* Menu Text Label (span or a) - Fills Row 1 */
+.sidebar_multi_li > ul.nav-item > li > span,
+.sidebar_multi_li > ul.nav-item > li > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex: 1 1 calc(100% - 32px) !important;
+  min-width: 0 !important;
+  margin: 0 !important; /* Overrides inline marginLeft */
+  padding: 0 !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+/* Dropdown Caret Icon (Pushed to Far Right of Row 1) */
+.dropdownicon,
+.dropdown1,
+.icons {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  width: 11px !important;
+  height: 11px !important;
+  font-size: 11px !important;
+  flex-shrink: 0 !important;
+  padding-left: 6px !important;
+  color: inherit !important;
+  opacity: 0.85;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* ==========================================================
+   HOVER COLOR (For Unselected Items - returns to normal on leave)
+   ========================================================== */
+.sidebar_multi_li > ul.nav-item:not(.active):not(.activate):hover > li {
+  background-color: rgba(254, 114, 53, 0.08) !important;
+  color: #FE7235 !important;
+}
+
+.sidebar_multi_li > ul.nav-item:not(.active):not(.activate):hover > li > svg:first-child path {
+  stroke: #FE7235 !important;
+}
+
+/* ==========================================================
+   FIXED ACTIVE COLOR (When page is selected - remains fixed)
+   ========================================================== */
+.sidebar_multi_li > ul.nav-item.active > li,
+.sidebar_multi_li > ul.nav-item.activate > li,
+.sidebar_container a.active-link {
+  background: linear-gradient(135deg, #FE7235 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(254, 114, 53, 0.35) !important;
+  border-radius: 8px !important;
+}
+
+.sidebar_multi_li > ul.nav-item.active > li > a,
+.sidebar_multi_li > ul.nav-item.active > li > span,
+.sidebar_multi_li > ul.nav-item.activate > li > a,
+.sidebar_multi_li > ul.nav-item.activate > li > span {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.sidebar_multi_li > ul.nav-item.active > li > svg:first-child path,
+.sidebar_multi_li > ul.nav-item.activate > li > svg:first-child path {
+  stroke: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.sidebar_multi_li > ul.nav-item.active > li > .dropdownicon,
+.sidebar_multi_li > ul.nav-item.activate > li > .dropdownicon {
+  color: #ffffff !important;
+}
+
+/* When parent li contains open submenus: Keep header clean, don't flood entire dropdown container */
+.sidebar_multi_li > ul.nav-item.active:has(.submenu3, .submenu32, .submenu33, .submenu34) > li,
+.sidebar_multi_li > ul.nav-item.activate:has(.submenu3, .submenu32, .submenu33, .submenu34) > li {
+  background: #ffffff !important;
+  border: 1px solid #fed7aa !important;
+  box-shadow: 0 2px 8px rgba(254, 114, 53, 0.08) !important;
+}
+
+.sidebar_multi_li > ul.nav-item.active:has(.submenu3, .submenu32, .submenu33, .submenu34) > li > span,
+.sidebar_multi_li > ul.nav-item.activate:has(.submenu3, .submenu32, .submenu33, .submenu34) > li > span {
+  color: #FE7235 !important;
+  font-weight: 700 !important;
+}
+
+.sidebar_multi_li > ul.nav-item.active:has(.submenu3, .submenu32, .submenu33, .submenu34) > li > svg:first-child path,
+.sidebar_multi_li > ul.nav-item.activate:has(.submenu3, .submenu32, .submenu33, .submenu34) > li > svg:first-child path {
+  stroke: #FE7235 !important;
+  fill: #FE7235 !important;
+}
+
+.sidebar_multi_li > ul.nav-item.active:has(.submenu3, .submenu32, .submenu33, .submenu34) > li > .dropdownicon,
+.sidebar_multi_li > ul.nav-item.activate:has(.submenu3, .submenu32, .submenu33, .submenu34) > li > .dropdownicon {
+  color: #FE7235 !important;
+}
+
+/* ==========================================================
+   SUBMENU CONTAINER & ITEMS (VERTICAL DROP DOWN ACCORDION)
+   ========================================================== */
+
+.submenu3,
+.submenu32,
+.submenu33,
+.submenu34 {
+  width: 100% !important;
+  flex: 0 0 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 6px 4px 6px 10px !important;
+  margin: 6px 0 4px 6px !important;
+  border-left: 2px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+  border-radius: 0 8px 8px 0 !important;
+  box-sizing: border-box !important;
+  list-style: none !important;
+  animation: submenuFadeDown 0.22s ease-out;
+}
+
+@keyframes submenuFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Submenu LI items */
+.submenu3 li,
+.submenu32 li,
+.submenu33 li,
+.submenu34 li {
+  display: block !important;
+  width: 100% !important;
+  margin: 1px 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+  list-style: none !important;
+}
+
+/* Submenu Navigation Links (handles both li > a and direct > a) */
+.submenu3 li a,
+.submenu32 li a,
+.submenu33 li a,
+.submenu34 li a,
+.submenu3 > a,
+.submenu32 > a,
+.submenu33 > a,
+.submenu34 > a {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 6px 10px !important;
+  margin: 0 !important; /* Overrides inline marginLeft */
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #475569 !important;
+  text-decoration: none !important;
+  border-radius: 6px !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  line-height: 1.35 !important;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+/* Submenu Link Hover (Soft warm highlight on hover - no layout shift) */
+.submenu3 li a:hover,
+.submenu32 li a:hover,
+.submenu33 li a:hover,
+.submenu34 li a:hover,
+.submenu3 > a:hover,
+.submenu32 > a:hover,
+.submenu33 > a:hover,
+.submenu34 > a:hover {
+  background: #ffffff !important;
+  color: #FE7235 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Submenu FIXED ACTIVE Item (When a sub-page is currently selected) */
+.submenu3 li.active,
+.submenu3 li.activate,
+.submenu3 li a.active,
+.submenu3 li a.active-link,
+.submenu3 a.active,
+.submenu3 a.active-link,
+.submenu32 li.active,
+.submenu32 li.activate,
+.submenu32 li a.active,
+.submenu32 li a.active-link,
+.submenu32 a.active,
+.submenu32 a.active-link,
+.submenu33 li.active,
+.submenu33 li.activate,
+.submenu33 li a.active,
+.submenu33 li a.active-link,
+.submenu33 a.active,
+.submenu33 a.active-link,
+.submenu34 li.active,
+.submenu34 li.activate,
+.submenu34 li a.active,
+.submenu34 li a.active-link,
+.submenu34 a.active,
+.submenu34 a.active-link {
+  background: linear-gradient(135deg, #FE7235 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 3px 10px rgba(254, 114, 53, 0.35) !important;
+  border-radius: 6px !important;
+}
+
+/* Nested Submenu Accordions (Level 2 & 3) */
+.submenu34 .submenu33,
+.submenu33 .submenu32 {
+  margin: 4px 0 4px 8px !important;
+  border-left: 1.5px solid #cbd5e1 !important;
+  padding: 4px 0 4px 8px !important;
+  background: #f1f5f9 !important;
+}
+
+.submenu33 span,
+.submenu34 span {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  padding: 6px 8px !important;
+  margin: 0 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  cursor: pointer !important;
+}
+
+/* Text Truncation / Normal Wrapping Support */
+.text-ellipsis {
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow: visible !important;
+  max-width: none !important;
+  display: block !important;
+}
+
+/* Logout Button at bottom of sidebar */
+.sidebar_multi_li li:has(span[onClick*="Logout"]),
+.sidebar_multi_li li:has(span:contains("Logout")),
+.logout-item {
+  margin-top: 18px !important;
+  border-top: 1px solid #f1f5f9 !important;
+  padding-top: 12px !important;
+  color: #ef4444 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.sidebar_multi_li li:has(span[onClick*="Logout"]):hover,
+.logout-item:hover {
+  background-color: #fee2e2 !important;
+  border-radius: 8px !important;
+}
+
+/* ==========================================================
+   DARK MODE STYLES FOR SIDEBAR
+   ========================================================== */
+[data-theme="dark"] .sidebar-container,
+.scm-dark-mode .sidebar-container {
+  background-color: #0f172a !important;
+  color: #cbd5e1 !important;
+  scrollbar-color: #334155 transparent;
+}
+
+[data-theme="dark"] .sidebar-container::-webkit-scrollbar-thumb,
+.scm-dark-mode .sidebar-container::-webkit-scrollbar-thumb {
+  background-color: #334155;
+}
+
+[data-theme="dark"] .sidebar_multi_li > ul.nav-item > li,
+.scm-dark-mode .sidebar_multi_li > ul.nav-item > li {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .sidebar_multi_li > ul.nav-item > li > svg:first-child path,
+.scm-dark-mode .sidebar_multi_li > ul.nav-item > li > svg:first-child path {
+  stroke: #64748b;
+}
+
+/* Dark mode hover on unselected items */
+[data-theme="dark"] .sidebar_multi_li > ul.nav-item:not(.active):not(.activate):hover > li,
+.scm-dark-mode .sidebar_multi_li > ul.nav-item:not(.active):not(.activate):hover > li {
+  background-color: rgba(254, 114, 53, 0.16) !important;
+  color: #fb923c !important;
+}
+
+[data-theme="dark"] .sidebar_multi_li > ul.nav-item:not(.active):not(.activate):hover > li > svg:first-child path,
+.scm-dark-mode .sidebar_multi_li > ul.nav-item:not(.active):not(.activate):hover > li > svg:first-child path {
+  stroke: #fb923c !important;
+}
+
+/* Dark mode parent containing open submenus */
+[data-theme="dark"] .sidebar_multi_li > ul.nav-item.active:has(.submenu3, .submenu32, .submenu33, .submenu34) > li,
+.scm-dark-mode .sidebar_multi_li > ul.nav-item.active:has(.submenu3, .submenu32, .submenu33, .submenu34) > li {
+  background: #1e293b !important;
+  border-color: #fb923c !important;
+}
+
+/* Dark mode submenus */
+[data-theme="dark"] .submenu3,
+[data-theme="dark"] .submenu32,
+[data-theme="dark"] .submenu33,
+[data-theme="dark"] .submenu34,
+.scm-dark-mode .submenu3,
+.scm-dark-mode .submenu32,
+.scm-dark-mode .submenu33,
+.scm-dark-mode .submenu34 {
+  background: #1e293b !important;
+  border-left-color: #334155 !important;
+}
+
+[data-theme="dark"] .submenu3 li a,
+[data-theme="dark"] .submenu32 li a,
+[data-theme="dark"] .submenu33 li a,
+[data-theme="dark"] .submenu34 li a,
+[data-theme="dark"] .submenu3 > a,
+[data-theme="dark"] .submenu32 > a,
+[data-theme="dark"] .submenu33 > a,
+[data-theme="dark"] .submenu34 > a,
+.scm-dark-mode .submenu3 li a,
+.scm-dark-mode .submenu32 li a,
+.scm-dark-mode .submenu33 li a,
+.scm-dark-mode .submenu34 li a,
+.scm-dark-mode .submenu3 > a,
+.scm-dark-mode .submenu32 > a,
+.scm-dark-mode .submenu33 > a,
+.scm-dark-mode .submenu34 > a {
+  color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .submenu3 li a:hover,
+[data-theme="dark"] .submenu32 li a:hover,
+[data-theme="dark"] .submenu33 li a:hover,
+[data-theme="dark"] .submenu34 li a:hover,
+[data-theme="dark"] .submenu3 > a:hover,
+[data-theme="dark"] .submenu32 > a:hover,
+[data-theme="dark"] .submenu33 > a:hover,
+[data-theme="dark"] .submenu34 > a:hover,
+.scm-dark-mode .submenu3 li a:hover,
+.scm-dark-mode .submenu32 li a:hover,
+.scm-dark-mode .submenu33 li a:hover,
+.scm-dark-mode .submenu34 li a:hover,
+.scm-dark-mode .submenu3 > a:hover,
+.scm-dark-mode .submenu32 > a:hover,
+.scm-dark-mode .submenu33 > a:hover,
+.scm-dark-mode .submenu34 > a:hover {
+  background: #334155 !important;
+  color: #fb923c !important;
+}
+
+[data-theme="dark"] .submenu34 .submenu33,
+[data-theme="dark"] .submenu33 .submenu32,
+.scm-dark-mode .submenu34 .submenu33,
+.scm-dark-mode .submenu33 .submenu32 {
+  background: #0f172a !important;
+  border-left-color: #475569 !important;
+}
+
+[data-theme="dark"] .submenu33 span,
+[data-theme="dark"] .submenu34 span,
+.scm-dark-mode .submenu33 span,
+.scm-dark-mode .submenu34 span {
+  color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .sidebar_multi_li li:has(span[onClick*="Logout"]),
+.scm-dark-mode .sidebar_multi_li li:has(span[onClick*="Logout"]) {
+  border-top-color: #1e293b !important;
+}
+
+[data-theme="dark"] .sidebar_multi_li li:has(span[onClick*="Logout"]):hover,
+.scm-dark-mode .sidebar_multi_li li:has(span[onClick*="Logout"]):hover {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+}

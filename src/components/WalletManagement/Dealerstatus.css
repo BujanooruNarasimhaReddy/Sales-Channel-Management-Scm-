@@ -1,0 +1,139 @@
+.popup {
+  position: fixed;
+  top: 41%;
+  left: 60%;
+  transform: translate(-50%, -50%);
+  background: rgb(252, 105, 42) !important;
+  width: 400px; /* Adjust the width as needed */
+  padding: 2px;
+  border-radius: 5px;
+  text-align: center;
+  z-index: 1060;
+}
+
+.eye-iconee{
+  position: absolute  !important;
+  top: 46% !important;
+  right: 05%  !important;
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 1;
+  color: black;
+}
+.eye-icons {
+  position: absolute;
+  top: 48%;
+  right: 10px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  /* z-index: 1; */
+  color: black;
+}
+
+
+.eye-icones {
+  position: absolute;
+  top: 35%;
+  right: 57px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 1;
+  color: black;
+}
+.popup-content {
+  background: #fff; /* White background for the content */
+  padding:10px;
+  border-radius: 5px;
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+
+}
+/* WalletManagement/Dealerstatus.css */
+
+.form-error {
+  color: #fc692a;
+  white-space: pre-line; /* Preserves whitespace and breaks lines */
+  word-wrap: break-word; /* Allows words to break and wrap to the next line */
+}
+
+.popup-content button {
+  padding:2px;
+  width:100px;
+   
+}
+
+/* Add any additional styles as needed */
+
+
+.popup-content1 {
+  background: #fff; /* White background for the content */
+  padding:10px;
+  border-radius: 5px;
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+
+}
+.popup1 {
+  position: fixed;
+  top: 52%;
+  left: 49%;
+  transform: translate(-50%, -50%);
+  background: rgb(252, 105, 42) !important;
+  width: 361px;
+  padding: 2px;
+  border-radius: 5px;
+  text-align: center;
+  z-index: 1060;
+}
+
+.popup2 {
+position: fixed;
+top: 54%;
+left: 50%;
+transform: translate(-50%, -50%);
+/* background: rgba(0, 0, 0, 0.5); */
+width: 300px;
+padding: 2px;
+border-radius: 5px;
+text-align: center;
+z-index: 1060;
+}
+
+
+.error-message {
+  color: #fc692a;
+ 
+
+}
+.form-input.error {
+  border-color: #fc692a;
+  box-sizing: border-box;
+  /* Add any additional styles to prevent expansion here */
+}
+
+.error-message {
+  color: #fc692a;
+  margin-top: 0px;
+  max-width: 300px;
+}
+
+
+p {
+  margin-top: 0;
+  margin-bottom: -1rem;
+}
+
+.popupok {
+  position: fixed;
+  top: 52%;
+  left: 62%;
+  transform: translate(-50%, -50%);
+  /* background: rgb(252, 105, 42) !important; */
+  width: 250px;
+  padding: 2px;
+  border-radius: 5px;
+  text-align: center;
+  z-index: 1060;
+}

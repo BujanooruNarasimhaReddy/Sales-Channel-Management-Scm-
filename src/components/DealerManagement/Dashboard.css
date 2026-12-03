@@ -1,0 +1,264 @@
+/* ==========================================================
+   SCM HOME / DASHBOARD PAGE (FULL PAGE COVER CARD)
+   ========================================================== */
+
+.scm-home-container {
+  width: 100%;
+  height: 100%;
+  min-height: calc(100vh - var(--scm-header-h, 64px) - var(--scm-footer-h, 36px) - 40px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  animation: fadeInHome 0.35s ease-out;
+}
+
+@keyframes fadeInHome {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Full Page Cover Card */
+.scm-home-hero-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  flex: 1;
+  width: 100%;
+  min-height: calc(100vh - var(--scm-header-h, 64px) - var(--scm-footer-h, 36px) - 40px);
+  background: radial-gradient(circle at 82% 50%, rgba(254, 114, 53, 0.16) 0%, rgba(254, 114, 53, 0.04) 50%, transparent 72%), #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 48px 64px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+/* Left Content Section */
+.scm-home-hero-left {
+  flex: 1 1 58%;
+  max-width: 720px;
+  z-index: 2;
+}
+
+/* Pill Badge: BSNL OFFICIAL PORTAL */
+.scm-home-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 30px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  user-select: none;
+  box-shadow: 0 1px 2px rgba(29, 78, 216, 0.06);
+}
+
+.scm-home-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #FE7235;
+  display: inline-block;
+  box-shadow: 0 0 0 2px rgba(254, 114, 53, 0.25);
+  animation: pulseDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.8;
+  }
+}
+
+/* Main Hero Title - Half Navy Blue, Half Orange */
+.scm-home-hero-title {
+  font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+  margin: 0;
+}
+
+/* First Half: Deep Navy Blue */
+.scm-title-navy {
+  color: #02066F !important;
+  font-weight: 800;
+}
+
+/* Second Half: Vibrant Orange */
+.scm-title-orange {
+  color: #FE7235 !important;
+  font-weight: 800;
+  display: inline;
+}
+
+.scm-home-wave-emoji {
+  display: inline-block;
+  animation: waveEmoji 2.5s infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes waveEmoji {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+  60% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Right Content: Logo Graphic & Ambient Glow */
+.scm-home-hero-right {
+  flex: 1 1 42%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 320px;
+}
+
+.scm-home-glow-circle {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 114, 53, 0.18) 0%, rgba(254, 114, 53, 0.04) 55%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scm-home-hero-graphic {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.08));
+  transition: transform 0.3s ease;
+}
+
+.scm-home-hero-graphic:hover {
+  transform: scale(1.025);
+}
+
+/* ==========================================================
+   DARK MODE STYLING FOR HOME PAGE
+   ========================================================== */
+[data-theme="dark"] .scm-home-hero-card,
+.scm-dark-mode .scm-home-hero-card {
+  background: radial-gradient(circle at 82% 50%, rgba(254, 114, 53, 0.22) 0%, rgba(254, 114, 53, 0.05) 52%, transparent 75%), #1e293b;
+  border-color: #334155;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .scm-home-pill-badge,
+.scm-dark-mode .scm-home-pill-badge {
+  background: rgba(30, 58, 138, 0.35);
+  border-color: rgba(59, 130, 246, 0.35);
+  color: #93c5fd;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Navy Blue adapts to high-contrast Ice-Blue/White in Dark Mode */
+[data-theme="dark"] .scm-title-navy,
+.scm-dark-mode .scm-title-navy {
+  color: #93c5fd !important;
+}
+
+/* Orange adapts to bright glowing Orange in Dark Mode */
+[data-theme="dark"] .scm-title-orange,
+.scm-dark-mode .scm-title-orange {
+  color: #fb923c !important;
+}
+
+[data-theme="dark"] .scm-home-glow-circle,
+.scm-dark-mode .scm-home-glow-circle {
+  background: radial-gradient(circle, rgba(254, 114, 53, 0.24) 0%, rgba(254, 114, 53, 0.06) 55%, transparent 75%);
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN (LAPTOP, TABLET, MOBILE)
+   ========================================================== */
+@media (max-width: 1200px) {
+  .scm-home-hero-card {
+    padding: 40px 48px;
+    gap: 36px;
+    min-height: calc(100vh - var(--scm-header-h, 58px) - var(--scm-footer-h, 34px) - 36px);
+  }
+  .scm-home-hero-title {
+    font-size: 36px;
+  }
+  .scm-home-hero-graphic {
+    max-width: 360px;
+  }
+  .scm-home-glow-circle {
+    width: 340px;
+    height: 340px;
+  }
+}
+
+@media (max-width: 991px) {
+  .scm-home-hero-card {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 36px 24px;
+    gap: 30px;
+    min-height: auto;
+  }
+  .scm-home-hero-left {
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .scm-home-hero-title {
+    font-size: 32px;
+  }
+  .scm-home-hero-graphic {
+    max-width: 290px;
+  }
+  .scm-home-glow-circle {
+    width: 260px;
+    height: 260px;
+  }
+}
+
+@media (max-width: 576px) {
+  .scm-home-hero-card {
+    padding: 28px 18px;
+    border-radius: 18px;
+    gap: 24px;
+  }
+  .scm-home-hero-title {
+    font-size: 26px;
+  }
+  .scm-home-hero-graphic {
+    max-width: 220px;
+  }
+}

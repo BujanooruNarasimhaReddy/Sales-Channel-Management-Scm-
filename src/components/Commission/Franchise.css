@@ -1,0 +1,38 @@
+thead,tr,th{
+ background-color:  #ffffffa4!important;
+ color: black !important;
+}
+.arr {
+    background-color:  #ffffffa4!important;
+    color: black !important;
+    border-radius: 2px;
+    padding:7px;
+    border-style: none;
+
+}
+p {
+    margin-top: 0px;
+    margin-bottom: 0rem;
+}
+
+.table>:not(:last-child)>:last-child>* {
+    background-color: rgb(228, 224, 224) !important;
+   
+}
+.css-b62m3t-container {
+    width: 70% !important;
+}
+.css-1jqq78o-placeholder {
+
+    color: #212529 !important;
+}
+#eact-select-3-placeholder
+
+{
+        color: #212529 !important;
+
+}
+.css-3iigni-container
+{
+    width: 70% !important;
+}

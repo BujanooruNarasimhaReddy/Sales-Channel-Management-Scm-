@@ -1,0 +1,17 @@
+{
+  "files": {
+    "main.css": "/static/css/main.a887bee2.css",
+    "main.js": "/static/js/main.57b508af.js",
+    "static/js/905.6698dfa3.chunk.js": "/static/js/905.6698dfa3.chunk.js",
+    "static/js/313.2d528553.chunk.js": "/static/js/313.2d528553.chunk.js",
+    "static/js/249.3875e89e.chunk.js": "/static/js/249.3875e89e.chunk.js",
+    "static/media/12.png": "/static/media/12.b75e330238cf7ab7a008.png",
+    "static/media/pyro Mobile (1).png": "/static/media/pyro Mobile (1).9df57be199d917bdffef.png",
+    "static/media/1.png": "/static/media/1.222e9369be0d408419bc.png",
+    "index.html": "/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.a887bee2.css",
+    "static/js/main.57b508af.js"
+  ]
+}

@@ -1,0 +1,34 @@
+/* Custom class to force horizontal scroll */
+.custom-scroll {
+  overflow-x: auto !important;
+
+  display: block;
+}
+
+/* Optional: force scrollbar styling */
+.custom-scroll::-webkit-scrollbar {
+  height: 8px;
+    width: 2px !important; 
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Firefox scrollbar styling */
+.custom-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #3b3a3a #f1f1f1;
+}
+
+
+

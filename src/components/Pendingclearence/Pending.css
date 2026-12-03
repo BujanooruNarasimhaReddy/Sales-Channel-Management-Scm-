@@ -1,0 +1,28 @@
+.summary-box {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.summary-message {
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.summary-item {
+  font-weight: 500;
+}
+
+.summary-value {
+  font-weight: 700;
+  font-size: 16px;
+  margin-left: 5px;
+}
+
+.success-text {
+  color: #2e7d32;
+}
+
+.failed-text {
+  color: #c62828;
+}

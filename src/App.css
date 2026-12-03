@@ -1,0 +1,475 @@
+.form-input,.form-select , .form-control , .extend-datetime-wrap {
+    width:70% !important;
+}
+.w-25 {
+    width: 15% !important;
+}
+.tablescroll{
+    overflow: scroll!important;
+}
+
+
+
+.images {
+  position: fixed;
+  z-index: 10;              /* Keep it on top; increased for safety */
+  top: 520px;
+  right: 18px;
+
+  width: 150px;
+  display: flex;
+  justify-content: flex-end;
+
+  /* Optional: for image alignment and layout */
+  align-items: center;
+}
+
+body{
+    font-family: 'Roboto', sans-serif;
+      transition: all 0.3s ease-in-out;
+  scroll-behavior: smooth;
+      background-color: rgb(240, 244, 249); 
+}
+.me-3 {
+    margin-right: 3rem !important;
+}
+@media screen and (max-width:767px){
+    .form-input,.form-select {
+        width:100% !important;
+    }
+    .col-sm-2, .col-md-2, .col-lg-2, .col-xl-2, .col-xxl-2 {
+        flex: 0 0 auto;
+        width: 23%;
+    }
+    .offset-md-2 , .offset-lg-2 , .offset-sm-2  , .offset-xl-2  {
+        margin-left: 23%;
+    }
+    
+}
+.container-fluid{
+    /* background-image: url("/home/pavan/c-topup/src/images/bg1.png"); */
+    /* background-color: rgba(0, 0, 0, 0.808);
+    
+    background-size: cover;
+    height: 100vh; */
+    padding: 0px !important;
+  
+}
+.row {
+ 
+    margin: 0px !important;
+ 
+}
+
+ .table {
+    white-space: nowrap !important;
+    overflow: scroll !important;
+    text-overflow: ellipsis !important;
+    padding: 8px !important; /* Adjust padding as necessary */
+  }
+ 
+.table th {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    padding: 8px !important; /* Adjust padding as necessary */
+  }
+.table th {
+    min-width: 10% !important;  /* Adjust this value based on your specific requirements */
+  }
+ 
+  .table-responsive {
+    overflow-x: auto !important;
+       overflow-y: auto !important;
+  }
+ 
+ 
+th {
+ 
+    overflow: scroll;
+    min-width: 100%; /* Adjust as necessary */
+    /* border-radius: 10px; */
+ 
+}
+.col-sm-2, .col-md-2, .col-lg-2, .col-xl-2, .col-xxl-2 {
+    flex: 0 0 auto;
+    width: 20% !important;
+}
+.offset-md-2 , .offset-lg-2 , .offset-sm-2  , .offset-xl-2  {
+    margin-left: 20% !important;
+}
+
+
+
+.scrollbar-visible::-webkit-scrollbar {
+  height: 5px;
+}
+
+.scrollbar-visible::-webkit-scrollbar-thumb {
+  background: #a09e9e;
+  border-radius: 5px;
+}
+
+.scrollbar-visible::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Main datepicker popup */
+.react-datepicker {
+  display: flex !important;
+  width: 390px !important;
+  font-family: Arial, sans-serif;
+}
+
+/* Calendar section */
+.react-datepicker__month-container {
+  width: 300px !important;
+}
+
+/* Time section */
+.react-datepicker__time-container {
+  width: 90px !important;
+  border-left: 1px solid #ddd;
+}
+
+/* Time list */
+.react-datepicker__time {
+  width: 90px !important;
+}
+
+.react-datepicker__time-box {
+  width: 90px !important;
+}
+
+/* Time values */
+.react-datepicker__time-list {
+  width: 90px !important;
+  height: 250px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.react-datepicker__time-list-item {
+  white-space: nowrap !important;
+  padding: 8px 5px !important;
+}
+
+/* Header */
+.react-datepicker__header {
+  width: 100% !important;
+}
+
+/* Make popup appear above other elements */
+.react-datepicker-popper {
+  z-index: 9999 !important;
+}
+
+.some-container {
+  overflow: visible !important;
+}
+
+/* ==========================================================
+   SCM AUTHENTICATED APP LAYOUT (FIXED HEADER, SIDEBAR, FOOTER)
+   ========================================================== */
+:root {
+  --scm-header-h: 76px;
+  --scm-footer-h: 36px;
+  --scm-sidebar-w: 260px;
+}
+
+.scm-app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  max-height: 100vh;
+  max-width: 100vw;
+  overflow: hidden;
+  background-color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+  position: relative;
+}
+
+/* App Body (Below Fixed Header, fills down to bottom of viewport) */
+.scm-app-body {
+  position: absolute;
+  top: var(--scm-header-h);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Fixed Sidebar (Extends from Header all the way down to bottom: 0) */
+.scm-app-sidebar {
+  position: fixed;
+  top: var(--scm-header-h);
+  bottom: 0;
+  left: 0;
+  width: var(--scm-sidebar-w);
+  z-index: 1020;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.02);
+}
+
+/* Main Scrollable Content Area (Sitting between sidebar and footer) */
+.scm-app-main-content {
+  margin-left: var(--scm-sidebar-w);
+  width: calc(100% - var(--scm-sidebar-w));
+  height: calc(100vh - var(--scm-header-h) - var(--scm-footer-h));
+  margin-bottom: var(--scm-footer-h);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  background-color: #f8fafc;
+  transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1), width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scm-app-page-wrapper {
+  padding: 20px 24px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+/* Fixed Footer (Starts strictly AFTER the sidebar, spanning only the content area) */
+.scm-app-fixed-footer {
+  position: fixed;
+  bottom: 0;
+  left: var(--scm-sidebar-w);
+  right: 0;
+  width: calc(100% - var(--scm-sidebar-w));
+  height: var(--scm-footer-h);
+  z-index: 1040;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.03);
+  box-sizing: border-box;
+  transition: left 0.28s cubic-bezier(0.4, 0, 0.2, 1), width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scm-footer-inner {
+  font-size: 12px;
+  letter-spacing: 0.15px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scm-footer-navy {
+  color: #02066F !important;
+  font-weight: 700 !important;
+}
+
+.scm-footer-orange {
+  color: #FE7235 !important;
+  font-weight: 700 !important;
+}
+
+.scm-footer-orange strong {
+  color: #FE7235 !important;
+  font-weight: 800 !important;
+}
+
+/* Laptop Responsive Sizing (992px to 1200px) */
+@media (max-width: 1200px) {
+  :root {
+    --scm-header-h: 70px;
+    --scm-footer-h: 34px;
+    --scm-sidebar-w: 240px;
+  }
+  .scm-app-page-wrapper {
+    padding: 16px 18px;
+  }
+  .scm-footer-inner {
+    font-size: 11px;
+  }
+}
+
+/* Mobile & Tablet Responsive Layout (< 992px) */
+@media (max-width: 991px) {
+  :root {
+    --scm-header-h: 64px;
+    --scm-footer-h: 34px;
+    --scm-sidebar-w: 260px;
+  }
+
+  /* Sidebar transforms into off-canvas sliding drawer */
+  .scm-app-sidebar {
+    transform: translateX(-100%);
+    box-shadow: 6px 0 25px rgba(0, 0, 0, 0.15);
+    bottom: 0;
+    z-index: 1100;
+  }
+
+  .scm-app-sidebar.scm-sidebar-open {
+    transform: translateX(0);
+  }
+
+  /* Main content occupies full width */
+  .scm-app-main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  /* Footer occupies full width on mobile */
+  .scm-app-fixed-footer {
+    left: 0 !important;
+    width: 100% !important;
+  }
+
+  .scm-app-page-wrapper {
+    padding: 14px 12px;
+  }
+
+  /* Backdrop Overlay when drawer is active */
+  .scm-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(3px);
+    z-index: 1090;
+  }
+
+  .scm-footer-inner {
+    font-size: 10.5px;
+  }
+}
+
+/* ==========================================================
+   AUTHENTICATED APP DARK MODE & THEME STYLES
+   ========================================================== */
+[data-theme="dark"] body,
+body.scm-dark-theme {
+  background-color: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .scm-app-layout,
+.scm-dark-mode.scm-app-layout {
+  background-color: #0b1120 !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .scm-app-body,
+.scm-dark-mode .scm-app-body {
+  background-color: #0b1120 !important;
+}
+
+[data-theme="dark"] .scm-app-main-content,
+.scm-dark-mode .scm-app-main-content {
+  background-color: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .scm-app-fixed-footer,
+.scm-dark-mode .scm-app-fixed-footer {
+  background-color: #0f172a !important;
+  border-top-color: #1e293b !important;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .scm-footer-navy,
+.scm-dark-mode .scm-footer-navy {
+  color: #93c5fd !important; /* Soft ice-blue for dark mode readability */
+}
+
+[data-theme="dark"] .scm-footer-orange,
+.scm-dark-mode .scm-footer-orange {
+  color: #fb923c !important;
+}
+
+/* Dark Mode Form Cards, Containers, Tables & Inputs */
+[data-theme="dark"] .card,
+.scm-dark-mode .card,
+[data-theme="dark"] .card-body,
+.scm-dark-mode .card-body,
+[data-theme="dark"] .bg-white,
+.scm-dark-mode .bg-white,
+[data-theme="dark"] .bg-light,
+.scm-dark-mode .bg-light {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .form-control,
+.scm-dark-mode .form-control,
+[data-theme="dark"] .form-select,
+.scm-dark-mode .form-select,
+[data-theme="dark"] .form-input,
+.scm-dark-mode .form-input {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .form-control:focus,
+.scm-dark-mode .form-control:focus,
+[data-theme="dark"] .form-select:focus,
+.scm-dark-mode .form-select:focus,
+[data-theme="dark"] .form-input:focus,
+.scm-dark-mode .form-input:focus {
+  border-color: #FE7235 !important;
+  box-shadow: 0 0 0 3px rgba(254, 114, 53, 0.25) !important;
+}
+
+[data-theme="dark"] .form-label,
+.scm-dark-mode .form-label,
+[data-theme="dark"] label,
+.scm-dark-mode label {
+  color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .table,
+.scm-dark-mode .table {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+[data-theme="dark"] .table th,
+.scm-dark-mode .table th {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+[data-theme="dark"] .table td,
+.scm-dark-mode .table td {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > *,
+.scm-dark-mode .table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: #182234 !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .table-hover > tbody > tr:hover > *,
+.scm-dark-mode .table-hover > tbody > tr:hover > * {
+  background-color: #243247 !important;
+}
+
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6,
+.scm-dark-mode h1, .scm-dark-mode h2, .scm-dark-mode h3,
+.scm-dark-mode h4, .scm-dark-mode h5, .scm-dark-mode h6 {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .text-muted,
+.scm-dark-mode .text-muted {
+  color: #94a3b8 !important;
+}

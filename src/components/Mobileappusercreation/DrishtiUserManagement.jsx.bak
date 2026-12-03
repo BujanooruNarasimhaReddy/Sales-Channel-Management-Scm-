@@ -1,0 +1,1884 @@
+import React, { useState, useEffect } from 'react';
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  TextField,
+  Button,
+  Grid,
+  MenuItem,
+  FormControl,
+  InputLabel,
+  Select,
+  Alert,
+  Snackbar,
+  CircularProgress,
+  Switch,
+  FormControlLabel,
+  Divider,
+  Paper,
+  Chip,
+  InputAdornment,
+  IconButton,
+  ThemeProvider,
+  createTheme
+} from '@mui/material';
+import {
+  PersonAdd as PersonAddIcon,
+  Edit as EditIcon,
+  Search as SearchIcon,
+  VpnKey as KeyIcon,
+  Badge as BadgeIcon,
+  PhonelinkSetup as DeviceIcon,
+  Visibility,
+  VisibilityOff,
+  Security as SecurityIcon,
+  Person as PersonIcon,
+  Map as MapIcon,
+  CloudUpload as CloudUploadIcon,
+  CloudDownload as CloudDownloadIcon,
+  FileDownload as FileDownloadIcon,
+  FileUpload as FileUploadIcon,
+  TableChart as TableChartIcon,
+  FilterList as FilterListIcon
+} from '@mui/icons-material';
+import './Dishti.css';
+
+// BSNL ChannelPAY Orange & White Premium Theme
+const bsnlOrangeTheme = createTheme({
+  palette: {
+    mode: 'light',
+    primary: {
+      main: '#f26522', // BSNL ChannelPAY Orange
+      dark: '#d9531e',
+      light: '#ff8547',
+      contrastText: '#ffffff'
+    },
+    secondary: {
+      main: '#0f172a'
+    },
+    background: {
+      paper: '#ffffff',
+      default: '#ffffff'
+    },
+    text: {
+      primary: '#0f172a',
+      secondary: '#475569'
+    }
+  },
+  shape: { borderRadius: 12 },
+  typography: {
+    fontFamily: '"Inter", "Segoe UI", system-ui, -apple-system, sans-serif',
+    button: { textTransform: 'none', fontWeight: 700, letterSpacing: '0.01em' }
+  },
+  components: {
+    MuiPaper: {
+      styleOverrides: {
+        root: {
+          backgroundImage: 'none'
+        }
+      }
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          backgroundColor: '#ffffff',
+          borderRadius: 10,
+          color: '#0f172a',
+          fontSize: '0.9rem',
+          transition: 'box-shadow 0.2s cubic-bezier(0.4,0,0.2,1), background-color 0.2s ease',
+          '&:hover .MuiOutlinedInput-notchedOutline': {
+            borderColor: '#f26522'
+          },
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+            borderColor: '#f26522',
+            borderWidth: 2
+          },
+          '&.Mui-focused': {
+            boxShadow: '0 0 0 3px rgba(242, 101, 34, 0.10)'
+          },
+          '&.Mui-disabled': {
+            backgroundColor: '#f8fafc'
+          },
+          '&.Mui-disabled .MuiOutlinedInput-notchedOutline': {
+            borderColor: '#e2e8f0'
+          }
+        },
+        input: {
+          padding: '11px 14px',
+          fontSize: '0.9rem',
+          '&::placeholder': { color: '#94a3b8', opacity: 1 },
+          '&:-webkit-autofill': {
+            WebkitBoxShadow: '0 0 0 1000px #ffffff inset !important',
+            WebkitTextFillColor: '#0f172a !important',
+            borderRadius: '10px !important'
+          }
+        },
+        notchedOutline: {
+          borderColor: '#dbe3ec',
+          transition: 'border-color 0.2s cubic-bezier(0.4,0,0.2,1)'
+        }
+      }
+    },
+    MuiInputLabel: {
+      styleOverrides: {
+        root: {
+          color: '#64748b',
+          fontSize: '0.88rem',
+          '&.Mui-focused': {
+            color: '#f26522',
+            fontWeight: 700
+          }
+        }
+      }
+    },
+    MuiSelect: {
+      styleOverrides: {
+        icon: { color: '#94a3b8', transition: 'transform 0.2s cubic-bezier(0.4,0,0.2,1)' },
+        select: { padding: '11px 14px', fontSize: '0.9rem' }
+      }
+    },
+    MuiMenuItem: {
+      styleOverrides: {
+        root: {
+          fontSize: '0.88rem',
+          '&.Mui-selected': { backgroundColor: 'rgba(242, 101, 34, 0.10)' },
+          '&.Mui-selected:hover': { backgroundColor: 'rgba(242, 101, 34, 0.16)' }
+        }
+      }
+    },
+    MuiSwitch: {
+      styleOverrides: {
+        root: { width: 46, height: 26, padding: 0, marginRight: 10, marginLeft: 8 },
+        switchBase: {
+          padding: 3,
+          transitionDuration: '250ms',
+          '&.Mui-checked': {
+            transform: 'translateX(20px)',
+            color: '#ffffff',
+            '& + .MuiSwitch-track': {
+              opacity: 1,
+              background: 'linear-gradient(135deg, #f26522 0%, #d9531e 100%)'
+            }
+          }
+        },
+        thumb: {
+          width: 20,
+          height: 20,
+          boxShadow: '0 2px 5px rgba(15, 23, 42, 0.22)'
+        },
+        track: {
+          borderRadius: 13,
+          opacity: 1,
+          backgroundColor: '#cbd5e1',
+          transition: 'background-color 250ms cubic-bezier(0.4,0,0.2,1)'
+        }
+      }
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          transition: 'transform 0.15s cubic-bezier(0.4,0,0.2,1), box-shadow 0.2s cubic-bezier(0.4,0,0.2,1), background 0.2s ease'
+        }
+      }
+    }
+  }
+});
+
+// Dynamic Geography Fallbacks (Populated dynamically from ClickHouse DB reports.dim_geography)
+const ZONES = ['SOUTH', 'NORTH', 'EAST', 'WEST'];
+const CIRCLES_BY_ZONE = {};
+const SSAS_BY_CIRCLE = {};
+
+// Minimum full-screen loader duration (ms) — intentional UX requirement
+//const MIN_LOADER_MS = 5000;
+
+/* ── Shared presentational helpers (visual only) ─────────────────────────── */
+const cardSx = {
+  width: '100%',
+  borderRadius: '18px',
+  backgroundColor: '#ffffff',
+  border: '1px solid #e8edf3',
+  boxShadow: '0 10px 30px rgba(15, 23, 42, 0.05)',
+  boxSizing: 'border-box',
+  overflow: 'hidden',
+  position: 'relative',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: '3px',
+    background: 'linear-gradient(90deg, #f26522 0%, rgba(242,101,34,0.35) 35%, rgba(242,101,34,0) 100%)'
+  }
+};
+
+const primaryButtonSx = {
+  py: 1.15,
+  px: 3.25,
+  borderRadius: '999px',
+  fontWeight: 700,
+  fontSize: '0.9rem',
+  letterSpacing: '0.01em',
+  color: '#ffffff',
+  background: 'linear-gradient(135deg, #f7803c 0%, #f26522 55%, #d9531e 100%)',
+  boxShadow: '0 8px 20px rgba(242, 101, 34, 0.30)',
+  '&:hover': {
+    background: 'linear-gradient(135deg, #f26522 0%, #d9531e 60%, #c44716 100%)',
+    boxShadow: '0 12px 26px rgba(242, 101, 34, 0.38)',
+    transform: 'translateY(-1px)'
+  },
+  '&:active': {
+    transform: 'translateY(0) scale(0.99)',
+    boxShadow: '0 5px 14px rgba(242, 101, 34, 0.28)'
+  },
+  '&.Mui-disabled': {
+    background: 'linear-gradient(135deg, #f7a97c 0%, #ef9366 100%)',
+    color: '#ffffff',
+    boxShadow: 'none'
+  }
+};
+
+const SectionHeader = ({ icon, title }) => (
+  <Box sx={{ mb: 1.25 }}>
+    <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1.25,
+        mb: 1,
+        minWidth: 0
+      }}
+    >
+      <span className="drishti-section-icon">{icon}</span>
+      <Typography
+        variant="subtitle2"
+        fontWeight={700}
+        color="#0f172a"
+        sx={{
+          fontSize: { xs: '0.95rem', sm: '0.95rem' },
+          lineHeight: 1.35,
+          letterSpacing: '-0.01em',
+          wordBreak: 'break-word'
+        }}
+      >
+        {title}
+      </Typography>
+    </Box>
+    <Divider sx={{ borderColor: '#eef2f7' }} />
+  </Box>
+);
+
+const FullScreenLoader = ({ message }) => (
+  <Box className="drishti-loader-overlay" role="status" aria-live="polite">
+    <Box className="drishti-loader-card">
+      <Box className="drishti-loader-stage">
+        <span className="drishti-loader-halo" />
+        <span className="drishti-loader-ring outer" />
+        <span className="drishti-loader-ring inner" />
+        <span className="drishti-loader-core" />
+      </Box>
+      <Typography component="div" className="drishti-loader-text">
+        {message}
+      </Typography>
+      <Box className="drishti-loader-dots">
+        <span />
+        <span />
+        <span />
+      </Box>
+    </Box>
+  </Box>
+);
+
+const DrishtiUserManagement = () => {
+  const [activeTab, setActiveTab] = useState(0);
+
+  // Form State - Create User
+  const [createForm, setCreateForm] = useState({
+    username: '',
+    hrmsId: '',
+    deviceId: '',
+    email: '',
+    firstName: '',
+    lastName: '',
+    password: '',
+    confirmPassword: '',
+    user_level: 'pan_india_user',
+    zone: '',
+    circle: '',
+    ssa: '',
+    enabled: true
+  });
+
+  // Search & Edit State
+  const [searchUsername, setSearchUsername] = useState('');
+  const [searching, setSearching] = useState(false);
+  const [editForm, setEditForm] = useState(null);
+
+  // Dynamic Geography State (from ClickHouse DB)
+  const [zonesList, setZonesList] = useState([]);
+  const [circlesByZoneMap, setCirclesByZoneMap] = useState({});
+  const [ssasByCircleMap, setSsasByCircleMap] = useState({});
+
+  // Bulk Import State
+  const [importFile, setImportFile] = useState(null);
+  const [importing, setImporting] = useState(false);
+  const [importResult, setImportResult] = useState(null);
+
+  // User Export State
+  const [exportScope, setExportScope] = useState('pan_india');
+  const [exportZone, setExportZone] = useState('');
+  const [exportCircle, setExportCircle] = useState('');
+  const [exportSsa, setExportSsa] = useState('');
+  const [exporting, setExporting] = useState(false);
+
+  // UI States
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [showResetPassword, setShowResetPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [loaderMessage, setLoaderMessage] = useState('');
+  const [alert, setAlert] = useState({ open: false, type: 'info', message: '' });
+
+  const showAlert = (message, type = 'info') => {
+    setAlert({ open: true, type, message });
+  };
+
+  const handleCloseAlert = () => {
+    setAlert((prev) => ({ ...prev, open: false }));
+  };
+
+  useEffect(() => {
+    setSearchUsername('');
+    setEditForm(null);
+    setCreateForm({
+      username: '',
+      hrmsId: '',
+      deviceId: '',
+      email: '',
+      firstName: '',
+      lastName: '',
+      password: '',
+      confirmPassword: '',
+      user_level: 'pan_india_user',
+      zone: '',
+      circle: '',
+      ssa: '',
+      enabled: true
+    });
+    fetchGeographyData();
+  }, []);
+
+  const fetchGeographyData = async () => {
+    try {
+      const response = await fetch(`${getApiBaseUrl()}/api/v1/auth/admin/geography`);
+      const resData = await response.json();
+      const geo = resData.data || resData.user || resData;
+      if (response.ok && geo) {
+        if (geo.zones && geo.zones.length > 0) setZonesList(geo.zones);
+        if (geo.circlesByZone) setCirclesByZoneMap(geo.circlesByZone);
+        if (geo.ssasByCircle) setSsasByCircleMap(geo.ssasByCircle);
+      }
+    } catch (err) {
+      console.warn('Using fallback geography mapping:', err);
+    }
+  };
+
+  const handleTabChange = (newTab) => {
+    setActiveTab(newTab);
+
+    // Reset Import State
+    setImportResult(null);
+    setImportFile(null);
+
+    // Reset Export State
+    setExportScope('pan_india');
+    setExportZone('');
+    setExportCircle('');
+    setExportSsa('');
+
+    // Reset Search & Edit State
+    setSearchUsername('');
+    setEditForm(null);
+
+    // Reset Create User Form State
+    setCreateForm({
+      username: '',
+      hrmsId: '',
+      deviceId: '',
+      email: '',
+      firstName: '',
+      lastName: '',
+      password: '',
+      confirmPassword: '',
+      user_level: 'pan_india_user',
+      zone: '',
+      circle: '',
+      ssa: '',
+      enabled: true
+    });
+
+    // Clear Alerts
+    setAlert((prev) => ({ ...prev, open: false }));
+  };
+
+  const handleDownloadSampleTemplate = async (format = 'csv') => {
+    setExporting(true);
+    setLoaderMessage('Preparing sample import template file...');
+    try {
+      const url = `${getApiBaseUrl()}/api/v1/auth/admin/download-sample-template?format=${format}`;
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Failed to download template (HTTP ${response.status})`);
+      }
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = `sample_user_import.${format}`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+      showAlert('Sample template downloaded successfully!', 'success');
+    } catch (err) {
+      showAlert(`Template download error: ${err.message}`, 'error');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const handleBulkImportSubmit = async (e) => {
+    e.preventDefault();
+    if (!importFile) {
+      showAlert('Please select a CSV, XLSX, or TXT file to import.', 'warning');
+      return;
+    }
+
+    setImporting(true);
+    setLoaderMessage('Processing bulk user import, setting active accounts & sending SMS notifications...');
+    setImportResult(null);
+
+    try {
+      const formData = new FormData();
+      formData.append('file', importFile);
+
+      const response = await fetch(`${getApiBaseUrl()}/api/v1/auth/admin/bulk-import-users`, {
+        method: 'POST',
+        body: formData
+      });
+
+      const resData = await response.json();
+      if (response.ok && resData.status === 'SUCCESS') {
+        setImportResult(resData);
+        showAlert(`Bulk import complete! ${resData.successCount} users created successfully (${resData.failedCount} failed).`, 'success');
+        setImportFile(null);
+      } else {
+        showAlert(resData.message || 'Failed to complete bulk import.', 'error');
+      }
+    } catch (err) {
+      showAlert(`Bulk import error: ${err.message}`, 'error');
+    } finally {
+      setImporting(false);
+    }
+  };
+
+  const handleExportUsersSubmit = async (format = 'csv') => {
+    let targetValue = '';
+    if (exportScope === 'zone') targetValue = exportZone;
+    else if (exportScope === 'circle') targetValue = exportCircle;
+    else if (exportScope === 'ssa') targetValue = exportSsa;
+
+    setExporting(true);
+    setLoaderMessage(`Exporting user records for scope '${exportScope}' (${format.toUpperCase()})...`);
+
+    try {
+      let url = `${getApiBaseUrl()}/api/v1/auth/admin/export-users?scope=${exportScope}&format=${format}`;
+      if (targetValue) {
+        url += `&value=${encodeURIComponent(targetValue)}`;
+      }
+
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Export request failed with status ${response.status}`);
+      }
+
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      const filename = `drishti_users_export_${exportScope}_${targetValue || 'all'}.${format}`;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(blobUrl);
+      showAlert(`Export complete! File downloaded: ${filename}`, 'success');
+
+      // Auto-refresh / reset export selection parameters back to default
+      setExportScope('pan_india');
+      setExportZone('');
+      setExportCircle('');
+      setExportSsa('');
+    } catch (err) {
+      showAlert(`Export error: ${err.message}`, 'error');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  // Base API URL resolver (points directly to BSNL Drishti Spring Boot User Management REST endpoint)
+  const getApiBaseUrl = () => {
+    if (window.USER_SERVICE_URL) return window.USER_SERVICE_URL;
+    if (window.BASE_URL) return window.BASE_URL;
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      return 'http://localhost:5050';
+    }
+    return 'http://bsnl-drishti-user-service.fabric-dr.svc.cluster.local:5050';
+  };
+
+  const formatBackendMessage = (msg) => {
+    if (!msg) return '';
+    let str = String(msg);
+
+    if (str.includes('allowed_ssa')) {
+      return str.replace(/Keycloak error:.*$/gi, 'Invalid SSA name provided or SSA not found in selected Circle.');
+    }
+    if (str.includes('allowed_circle')) {
+      return str.replace(/Keycloak error:.*$/gi, 'Invalid Circle name provided or Circle not found in selected Zone.');
+    }
+    if (str.includes('allowed_zone')) {
+      return str.replace(/Keycloak error:.*$/gi, 'Invalid Zone name provided.');
+    }
+    if (str.includes('User exists') || str.includes('already exists') || str.includes('409 Conflict')) {
+      return str.replace(/Keycloak error:.*$/gi, 'User with this mobile number already exists.');
+    }
+    if (str.includes('email')) {
+      return str.replace(/Keycloak error:.*$/gi, 'Invalid email format or duplicate email address.');
+    }
+    if (str.includes('hrms_id')) {
+      return str.replace(/Keycloak error:.*$/gi, 'Invalid HRMS ID provided.');
+    }
+
+    return str.replace(/400 Bad Request:\s*"\{.*?\}"/gi, 'Invalid user details provided')
+              .replace(/409 Conflict:\s*"\{.*?\}"/gi, 'User already exists')
+              .replace(/Keycloak error:\s*/gi, '')
+              .replace(/Keycloak/gi, 'Drishti');
+  };
+
+  const getPasswordFeedback = (pwd) => {
+    if (!pwd) {
+      return {
+        isComplete: false,
+        message: 'Min 8 chars with >=1 uppercase, >=1 number & >=1 special symbol',
+        color: '#64748b'
+      };
+    }
+
+    const missing = [];
+    if (pwd.length < 8) missing.push('8+ chars');
+    if (!/[A-Z]/.test(pwd)) missing.push('1 uppercase letter (A-Z)');
+    if (!/\d/.test(pwd)) missing.push('1 number (0-9)');
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pwd)) missing.push('1 special symbol (!@#$)');
+
+    if (missing.length === 0) {
+      return {
+        isComplete: true,
+        message: '✓ Strong password complexity met',
+        color: '#16a34a'
+      };
+    }
+
+    return {
+      isComplete: false,
+      message: `⚠️ Missing: ${missing.join(', ')}`,
+      color: '#d9531e'
+    };
+  };
+
+  const validatePasswordComplexity = (pwd) => {
+    const feedback = getPasswordFeedback(pwd);
+    if (!feedback.isComplete) {
+      return feedback.message.replace('⚠️ ', '');
+    }
+    return null;
+  };
+
+  // --- Handlers for Create Form ---
+  const handleCreateChange = (field, value) => {
+    setCreateForm((prev) => {
+      const updated = { ...prev, [field]: value };
+      if (field === 'user_level') {
+        if (value === 'pan_india_user') {
+          updated.zone = '';
+          updated.circle = '';
+          updated.ssa = '';
+        } else if (value === 'zone_level_user') {
+          updated.circle = '';
+          updated.ssa = '';
+        } else if (value === 'circle_level_user') {
+          updated.ssa = '';
+        }
+      }
+      if (field === 'zone') {
+        updated.circle = '';
+        updated.ssa = '';
+      }
+      if (field === 'circle') {
+        updated.ssa = '';
+      }
+      return updated;
+    });
+  };
+
+  const handleCreateSubmit = async (e) => {
+    e.preventDefault();
+    if (!createForm.username.trim() || !createForm.hrmsId.trim() || !createForm.firstName.trim() || !createForm.email.trim() || !createForm.password) {
+      showAlert('Mobile Number, HRMS ID, First Name, Email Address, and Password are required fields.', 'error');
+      return;
+    }
+
+    // Password complexity check
+    const pwdError = validatePasswordComplexity(createForm.password);
+    if (pwdError) {
+      showAlert(pwdError, 'error');
+      return;
+    }
+
+    if (createForm.password !== createForm.confirmPassword) {
+      showAlert('Password and Confirm Password do not match.', 'error');
+      return;
+    }
+
+    setLoaderMessage('Creating user in Drishti...');
+    setLoading(true);
+    try {
+      const response = await fetch(`${getApiBaseUrl()}/api/v1/auth/admin/create-user`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: createForm.username.trim(),
+          hrms_id: createForm.hrmsId.trim(),
+          device_id: createForm.deviceId.trim(),
+          email: createForm.email.trim(),
+          firstName: createForm.firstName.trim(),
+          lastName: createForm.lastName.trim(),
+          password: createForm.password,
+          user_level: createForm.user_level,
+          zone: createForm.zone,
+          circle: createForm.circle,
+          ssa: createForm.ssa,
+          enabled: createForm.enabled
+        })
+      });
+
+      const resData = await response.json();
+      if (response.ok && resData.status === 'SUCCESS') {
+        showAlert(`User '${createForm.username}' created successfully in Drishti!`, 'success');
+        setCreateForm({
+          username: '',
+          hrmsId: '',
+          deviceId: '',
+          email: '',
+          firstName: '',
+          lastName: '',
+          password: '',
+          confirmPassword: '',
+          user_level: 'pan_india_user',
+          zone: '',
+          circle: '',
+          ssa: '',
+          enabled: true
+        });
+      } else {
+        showAlert(formatBackendMessage(resData.message) || 'Failed to create user in Drishti.', 'error');
+      }
+    } catch (err) {
+      showAlert(`Network/Server error: ${err.message}`, 'error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // --- Handlers for Search & Edit ---
+  const handleSearchUser = async (e) => {
+    if (e) e.preventDefault();
+    if (!searchUsername.trim()) {
+      showAlert('Please enter a Mobile Number / Username to search.', 'warning');
+      return;
+    }
+
+    setLoaderMessage('Searching user in Drishti...');
+    setSearching(true);
+    setEditForm(null);
+    try {
+      const response = await fetch(`${getApiBaseUrl()}/api/v1/auth/admin/get-user?username=${encodeURIComponent(searchUsername.trim())}`);
+      const resData = await response.json();
+
+      if (response.ok && resData.status === 'SUCCESS' && resData.user) {
+        const u = resData.user;
+        setEditForm({
+          username: u.username || '',
+          hrmsId: u.hrms_id || u.hrmsId || '',
+          deviceId: u.device_id || u.deviceId || '',
+          email: u.email || '',
+          firstName: u.firstName || '',
+          lastName: u.lastName || '',
+          user_level: u.user_level || 'pan_india_user',
+          zone: u.zone || '',
+          circle: u.circle || '',
+          ssa: u.ssa || '',
+          enabled: u.enabled !== false,
+          newPassword: ''
+        });
+        showAlert(`Loaded Drishti user details for ${u.username}`, 'info');
+      } else {
+        showAlert(formatBackendMessage(resData.message) || `User '${searchUsername}' not found in Drishti.`, 'error');
+      }
+    } catch (err) {
+      showAlert(`Error fetching user: ${err.message}`, 'error');
+    } finally {
+      setSearching(false);
+    }
+  };
+
+  const handleEditChange = (field, value) => {
+    setEditForm((prev) => {
+      if (!prev) return null;
+      const updated = { ...prev, [field]: value };
+      if (field === 'user_level') {
+        if (value === 'pan_india_user') {
+          updated.zone = '';
+          updated.circle = '';
+          updated.ssa = '';
+        } else if (value === 'zone_level_user') {
+          updated.circle = '';
+          updated.ssa = '';
+        } else if (value === 'circle_level_user') {
+          updated.ssa = '';
+        }
+      }
+      if (field === 'zone') {
+        updated.circle = '';
+        updated.ssa = '';
+      }
+      if (field === 'circle') {
+        updated.ssa = '';
+      }
+      return updated;
+    });
+  };
+
+  const handleEditSubmit = async (e) => {
+    e.preventDefault();
+    if (!editForm || !editForm.username) return;
+
+    // Validate Reset Password complexity if user provided a new password
+    if (editForm.newPassword) {
+      const pwdError = validatePasswordComplexity(editForm.newPassword);
+      if (pwdError) {
+        showAlert(pwdError, 'error');
+        return;
+      }
+    }
+
+    setLoaderMessage('Saving changes to Drishti...');
+    setLoading(true);
+    try {
+      const response = await fetch(`${getApiBaseUrl()}/api/v1/auth/admin/update-user`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: editForm.username,
+          hrms_id: editForm.hrmsId.trim(),
+          device_id: editForm.deviceId.trim(),
+          email: editForm.email.trim(),
+          firstName: editForm.firstName.trim(),
+          lastName: editForm.lastName.trim(),
+          user_level: editForm.user_level,
+          zone: editForm.zone,
+          circle: editForm.circle,
+          ssa: editForm.ssa,
+          enabled: editForm.enabled,
+          password: editForm.newPassword || undefined
+        })
+      });
+
+      const resData = await response.json();
+      if (response.ok && resData.status === 'SUCCESS') {
+        showAlert(`User '${editForm.username}' updated successfully!`, 'success');
+        setEditForm((prev) => ({ ...prev, newPassword: '' }));
+      } else {
+        showAlert(formatBackendMessage(resData.message) || 'Failed to update user in Drishti.', 'error');
+      }
+    } catch (err) {
+      showAlert(`Network/Server error: ${err.message}`, 'error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getCircles = (zone) => {
+    if (!zone) return [];
+    if (circlesByZoneMap[zone]) return circlesByZoneMap[zone];
+    const key = Object.keys(circlesByZoneMap).find(k => k.toLowerCase() === zone.toLowerCase());
+    if (key && circlesByZoneMap[key]) return circlesByZoneMap[key];
+    return CIRCLES_BY_ZONE[zone] || [];
+  };
+
+  const getSsas = (circle) => {
+    if (!circle) return [];
+    if (ssasByCircleMap[circle]) return ssasByCircleMap[circle];
+    const key = Object.keys(ssasByCircleMap).find(k => k.toLowerCase() === circle.toLowerCase());
+    if (key && ssasByCircleMap[key]) return ssasByCircleMap[key];
+    return SSAS_BY_CIRCLE[circle] || [];
+  };
+
+  return (
+    <ThemeProvider theme={bsnlOrangeTheme}>
+      {(loading || searching || importing || exporting) && <FullScreenLoader message={loaderMessage} />}
+
+      <Box
+        className="drishti-root"
+        sx={{
+          width: '100%',
+          backgroundColor: '#ffffff',
+          pt: 1,
+          pb: 3,
+          boxSizing: 'border-box'
+        }}
+      >
+        <Box sx={{ width: '100%' }}>
+          {/* Responsive Top Header Bar & Animated Tab Switcher */}
+          <Box
+            className="drishti-header animate-fade-in"
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              justifyContent: 'space-between',
+              alignItems: { xs: 'stretch', md: 'center' },
+              mb: { xs: 2, md: 2.5 },
+              gap: { xs: 1.75, md: 2 }
+            }}
+          >
+            <Box display="flex" alignItems="center" gap={1.25} sx={{ minWidth: 0 }}>
+              <span className="drishti-title-accent" />
+              <Typography
+                variant="h5"
+                fontWeight="800"
+                letterSpacing="-0.025em"
+                sx={{ fontSize: { xs: '1.15rem', sm: '1.35rem', md: '1.5rem' }, lineHeight: 1.25 }}
+              >
+                <Box component="span" sx={{ color: '#003875' }}>BSNL Drishti </Box>
+                <Box component="span" sx={{ color: '#f26522' }}>User Management</Box>
+              </Typography>
+            </Box>
+
+            {/* Smooth Animated Sliding Pill Tab Switcher */}
+            <Box
+              className="drishti-tabs"
+              sx={{ width: { xs: '100%', md: 'auto' }, flex: { xs: '0 0 auto', md: '0 0 auto' } }}
+            >
+              {/* Sliding Active Pill Background */}
+              <Box component="span" className={`drishti-tab-pill pos-${activeTab}`} />
+
+              {/* Tab 0: Create User */}
+              <Button
+                disableRipple
+                onClick={() => handleTabChange(0)}
+                startIcon={<PersonAddIcon sx={{ fontSize: 17, color: activeTab === 0 ? '#ffffff' : '#64748b', transition: 'color 0.25s ease' }} />}
+                sx={{
+                  flex: 1,
+                  minWidth: { xs: 0, sm: 130 },
+                  py: 0.75,
+                  px: { xs: 1, sm: 1.5 },
+                  zIndex: 2,
+                  fontWeight: 700,
+                  fontSize: { xs: '0.75rem', sm: '0.8rem' },
+                  whiteSpace: 'nowrap',
+                  textTransform: 'none',
+                  color: activeTab === 0 ? '#ffffff' : '#475569',
+                  transition: 'color 0.25s ease',
+                  borderRadius: '9px',
+                  '&:hover': { backgroundColor: activeTab === 0 ? 'transparent' : 'rgba(15,23,42,0.04)' }
+                }}
+              >
+                Create User
+              </Button>
+
+              {/* Tab 1: Bulk Import */}
+              <Button
+                disableRipple
+                onClick={() => handleTabChange(1)}
+                startIcon={<CloudUploadIcon sx={{ fontSize: 17, color: activeTab === 1 ? '#ffffff' : '#64748b', transition: 'color 0.25s ease' }} />}
+                sx={{
+                  flex: 1,
+                  minWidth: { xs: 0, sm: 130 },
+                  py: 0.75,
+                  px: { xs: 1, sm: 1.5 },
+                  zIndex: 2,
+                  fontWeight: 700,
+                  fontSize: { xs: '0.75rem', sm: '0.8rem' },
+                  whiteSpace: 'nowrap',
+                  textTransform: 'none',
+                  color: activeTab === 1 ? '#ffffff' : '#475569',
+                  transition: 'color 0.25s ease',
+                  borderRadius: '9px',
+                  '&:hover': { backgroundColor: activeTab === 1 ? 'transparent' : 'rgba(15,23,42,0.04)' }
+                }}
+              >
+                Bulk Import
+              </Button>
+
+              {/* Tab 2: Export Users */}
+              <Button
+                disableRipple
+                onClick={() => handleTabChange(2)}
+                startIcon={<CloudDownloadIcon sx={{ fontSize: 17, color: activeTab === 2 ? '#ffffff' : '#64748b', transition: 'color 0.25s ease' }} />}
+                sx={{
+                  flex: 1,
+                  minWidth: { xs: 0, sm: 130 },
+                  py: 0.75,
+                  px: { xs: 1, sm: 1.5 },
+                  zIndex: 2,
+                  fontWeight: 700,
+                  fontSize: { xs: '0.75rem', sm: '0.8rem' },
+                  whiteSpace: 'nowrap',
+                  textTransform: 'none',
+                  color: activeTab === 2 ? '#ffffff' : '#475569',
+                  transition: 'color 0.25s ease',
+                  borderRadius: '9px',
+                  '&:hover': { backgroundColor: activeTab === 2 ? 'transparent' : 'rgba(15,23,42,0.04)' }
+                }}
+              >
+                Export Users
+              </Button>
+
+              {/* Tab 3: Search & Edit */}
+              <Button
+                disableRipple
+                onClick={() => handleTabChange(3)}
+                startIcon={<EditIcon sx={{ fontSize: 17, color: activeTab === 3 ? '#ffffff' : '#64748b', transition: 'color 0.25s ease' }} />}
+                sx={{
+                  flex: 1,
+                  minWidth: { xs: 0, sm: 130 },
+                  py: 0.75,
+                  px: { xs: 1, sm: 1.5 },
+                  zIndex: 2,
+                  fontWeight: 700,
+                  fontSize: { xs: '0.75rem', sm: '0.8rem' },
+                  whiteSpace: 'nowrap',
+                  textTransform: 'none',
+                  color: activeTab === 3 ? '#ffffff' : '#475569',
+                  transition: 'color 0.25s ease',
+                  borderRadius: '9px',
+                  '&:hover': { backgroundColor: activeTab === 3 ? 'transparent' : 'rgba(15,23,42,0.04)' }
+                }}
+              >
+                Search & Edit
+              </Button>
+            </Box>
+          </Box>
+
+          {/* Snackbar Notification */}
+          <Snackbar
+            open={alert.open}
+            autoHideDuration={5000}
+            onClose={handleCloseAlert}
+            anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+          >
+            <Alert
+              onClose={handleCloseAlert}
+              severity={alert.type}
+              variant="filled"
+              className="animate-toast-in"
+              sx={{ width: '100%', borderRadius: '12px', fontWeight: 600, boxShadow: '0 12px 30px rgba(15,23,42,0.16)' }}
+            >
+              {alert.message}
+            </Alert>
+          </Snackbar>
+
+          {/* TAB 0: CREATE DRISHTI USER */}
+          {activeTab === 0 && (
+            <Card elevation={0} className="animate-card-in" sx={cardSx}>
+              <CardContent sx={{ p: { xs: 2, sm: 3, md: 3.5 } }}>
+                <form onSubmit={handleCreateSubmit} autoComplete="off">
+                  <Grid container spacing={{ xs: 2, sm: 2.25 }}>
+                    {/* SECTION 1: BASIC IDENTIFIERS */}
+                    <Grid item xs={12}>
+                      <SectionHeader
+                        icon={<PersonIcon sx={{ fontSize: 17 }} />}
+                        title="Basic Identifiers & Personal Information"
+                      />
+                    </Grid>
+
+                    <Grid item xs={12} sm={6} lg={4}>
+                      <TextField
+                        fullWidth
+                        required
+                        autoComplete="off"
+                        label="Mobile Number / Username"
+                        placeholder="e.g. 9493171812"
+                        value={createForm.username}
+                        onChange={(e) => handleCreateChange('username', e.target.value)}
+                        InputProps={{
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <BadgeIcon sx={{ color: '#94a3b8', fontSize: 18 }} />
+                            </InputAdornment>
+                          )
+                        }}
+                      />
+                    </Grid>
+
+                    <Grid item xs={12} sm={6} lg={4}>
+                      <TextField
+                        fullWidth
+                        required
+                        autoComplete="off"
+                        label="HRMS ID"
+                        placeholder="e.g. 10023456"
+                        value={createForm.hrmsId}
+                        onChange={(e) => handleCreateChange('hrmsId', e.target.value)}
+                        InputProps={{
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <BadgeIcon sx={{ color: '#94a3b8', fontSize: 18 }} />
+                            </InputAdornment>
+                          )
+                        }}
+                      />
+                    </Grid>
+
+                    <Grid item xs={12} sm={6} lg={4}>
+                      <TextField
+                        fullWidth
+                        required
+                        autoComplete="off"
+                        label="First Name"
+                        placeholder="e.g. Ram"
+                        value={createForm.firstName}
+                        onChange={(e) => handleCreateChange('firstName', e.target.value)}
+                      />
+                    </Grid>
+
+                    <Grid item xs={12} sm={6} lg={4}>
+                      <TextField
+                        fullWidth
+                        autoComplete="off"
+                        label="Last Name"
+                        placeholder="e.g. Kumar"
+                        value={createForm.lastName}
+                        onChange={(e) => handleCreateChange('lastName', e.target.value)}
+                      />
+                    </Grid>
+
+                    <Grid item xs={12} sm={6} lg={4}>
+                      <TextField
+                        fullWidth
+                        required
+                        type="email"
+                        autoComplete="off"
+                        label="Email Address"
+                        placeholder="user@bsnl.co.in"
+                        value={createForm.email}
+                        onChange={(e) => handleCreateChange('email', e.target.value)}
+                      />
+                    </Grid>
+
+                    {/* SECTION 2: SECURITY CREDENTIALS */}
+                    <Grid item xs={12} sx={{ mt: { xs: 0.5, md: 1 } }}>
+                      <SectionHeader
+                        icon={<SecurityIcon sx={{ fontSize: 17 }} />}
+                        title="Security Credentials"
+                      />
+                    </Grid>
+
+                    <Grid item xs={12} sm={6}>
+                      <TextField
+                        fullWidth
+                        required
+                        type={showPassword ? 'text' : 'password'}
+                        autoComplete="new-password"
+                        label="User Password"
+                        placeholder="e.g. Bsnl@1234"
+                        value={createForm.password}
+                        onChange={(e) => handleCreateChange('password', e.target.value)}
+                        FormHelperTextProps={{
+                          style: {
+                            color: getPasswordFeedback(createForm.password).color,
+                            fontWeight: 600,
+                            fontSize: '0.78rem'
+                          }
+                        }}
+                        helperText={getPasswordFeedback(createForm.password).message}
+                        InputProps={{
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <KeyIcon sx={{ color: '#94a3b8', fontSize: 18 }} />
+                            </InputAdornment>
+                          ),
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <IconButton
+                                onClick={() => setShowPassword(!showPassword)}
+                                edge="end"
+                                size="small"
+                                sx={{ color: '#94a3b8', '&:hover': { color: '#f26522' } }}
+                              >
+                                {showPassword ? <VisibilityOff sx={{ fontSize: 18 }} /> : <Visibility sx={{ fontSize: 18 }} />}
+                              </IconButton>
+                            </InputAdornment>
+                          )
+                        }}
+                      />
+                    </Grid>
+
+                    <Grid item xs={12} sm={6}>
+                      <TextField
+                        fullWidth
+                        required
+                        type={showConfirmPassword ? 'text' : 'password'}
+                        autoComplete="new-password"
+                        label="Confirm Password"
+                        value={createForm.confirmPassword}
+                        onChange={(e) => handleCreateChange('confirmPassword', e.target.value)}
+                        error={Boolean(createForm.confirmPassword && createForm.password !== createForm.confirmPassword)}
+                        helperText={
+                          createForm.confirmPassword && createForm.password !== createForm.confirmPassword
+                            ? 'Passwords do not match'
+                            : ''
+                        }
+                        InputProps={{
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <KeyIcon sx={{ color: '#94a3b8', fontSize: 18 }} />
+                            </InputAdornment>
+                          ),
+                          endAdornment: (
+                            <InputAdornment position="end">
+                              <IconButton
+                                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                edge="end"
+                                size="small"
+                                sx={{ color: '#94a3b8', '&:hover': { color: '#f26522' } }}
+                              >
+                                {showConfirmPassword ? <VisibilityOff sx={{ fontSize: 18 }} /> : <Visibility sx={{ fontSize: 18 }} />}
+                              </IconButton>
+                            </InputAdornment>
+                          )
+                        }}
+                      />
+                    </Grid>
+
+                    {/* SECTION 3: GEOGRAPHIC RLS SCOPE */}
+                    <Grid item xs={12} sx={{ mt: { xs: 0.5, md: 1 } }}>
+                      <SectionHeader
+                        icon={<MapIcon sx={{ fontSize: 17 }} />}
+                        title="Geographic Row-Level Security (RLS) Scope"
+                      />
+                    </Grid>
+
+                    <Grid item xs={12} sm={6} lg={3}>
+                      <FormControl fullWidth required>
+                        <InputLabel>User Access Level</InputLabel>
+                        <Select
+                          value={createForm.user_level}
+                          label="User Access Level"
+                          onChange={(e) => handleCreateChange('user_level', e.target.value)}
+                        >
+                          <MenuItem value="pan_india_user">Pan-India (Unrestricted)</MenuItem>
+                          <MenuItem value="zone_level_user">Zone Level User</MenuItem>
+                          <MenuItem value="circle_level_user">Circle Level User</MenuItem>
+                          <MenuItem value="ssa_level_user">SSA Level User</MenuItem>
+                        </Select>
+                      </FormControl>
+                    </Grid>
+
+                    <Grid item xs={12} sm={6} lg={3}>
+                      <FormControl fullWidth disabled={createForm.user_level === 'pan_india_user'}>
+                        <InputLabel>Allowed Zone</InputLabel>
+                        <Select
+                          value={createForm.zone}
+                          label="Allowed Zone"
+                          onChange={(e) => handleCreateChange('zone', e.target.value)}
+                        >
+                          {(zonesList.length > 0 ? zonesList : ZONES).map((z) => (
+                            <MenuItem key={z} value={z}>
+                              {z}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormControl>
+                    </Grid>
+
+                    <Grid item xs={12} sm={6} lg={3}>
+                      <FormControl
+                        fullWidth
+                        disabled={createForm.user_level === 'pan_india_user' || createForm.user_level === 'zone_level_user'}
+                      >
+                        <InputLabel>Allowed Circle</InputLabel>
+                        <Select
+                          value={createForm.circle}
+                          label="Allowed Circle"
+                          onChange={(e) => handleCreateChange('circle', e.target.value)}
+                        >
+                          {getCircles(createForm.zone).map((c) => (
+                            <MenuItem key={c} value={c}>
+                              {c}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormControl>
+                    </Grid>
+
+                    <Grid item xs={12} sm={6} lg={3}>
+                      <FormControl
+                        fullWidth
+                        disabled={createForm.user_level !== 'ssa_level_user'}
+                      >
+                        <InputLabel>Allowed SSA</InputLabel>
+                        <Select
+                          value={createForm.ssa}
+                          label="Allowed SSA"
+                          onChange={(e) => handleCreateChange('ssa', e.target.value)}
+                        >
+                          {getSsas(createForm.circle).map((s) => (
+                            <MenuItem key={s} value={s}>
+                              {s}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormControl>
+                    </Grid>
+
+                    {/* SECTION 4: ACTIONS & SUBMIT */}
+                    <Grid item xs={12} sx={{ mt: { xs: 0.5, md: 1 } }}>
+                      <Divider sx={{ borderColor: '#eef2f7', mb: 2 }} />
+                      <Box
+                        display="flex"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        flexWrap="wrap"
+                        gap={2}
+                      >
+                        <FormControlLabel
+                          sx={{ ml: 0, mr: 0 }}
+                          control={
+                            <Switch
+                              checked={createForm.enabled}
+                              onChange={(e) => handleCreateChange('enabled', e.target.checked)}
+                              color="primary"
+                            />
+                          }
+                          label={<Typography variant="body2" fontWeight="600">Account Active / Enabled</Typography>}
+                        />
+
+                        <Button
+                          type="submit"
+                          variant="contained"
+                          size="large"
+                          disabled={loading}
+                          className="drishti-press"
+                          startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <PersonAddIcon />}
+                          sx={{ ...primaryButtonSx, width: { xs: '100%', sm: 'auto' } }}
+                        >
+                          {loading ? 'Creating Drishti User...' : 'Create User'}
+                        </Button>
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </form>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* TAB 1: BULK IMPORT USERS */}
+          {activeTab === 1 && (
+            <Grid container spacing={{ xs: 2, sm: 2.5 }}>
+              <Grid item xs={12}>
+                <Card elevation={0} className="animate-card-in" sx={cardSx}>
+                  <CardContent sx={{ p: { xs: 2, sm: 3, md: 3.5 } }}>
+                    <Box display="flex" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={2} mb={2}>
+                      <SectionHeader
+                        icon={<CloudUploadIcon sx={{ fontSize: 17 }} />}
+                        title="Bulk User Import (CSV, XLSX, TXT)"
+                      />
+                      <Box display="flex" gap={1.5} flexWrap="wrap">
+                        <Button
+                          variant="outlined"
+                          size="small"
+                          startIcon={<FileDownloadIcon />}
+                          onClick={() => handleDownloadSampleTemplate('csv')}
+                          sx={{ textTransform: 'none', borderRadius: '8px', fontWeight: 600, borderColor: '#cbd5e1', color: '#475569' }}
+                        >
+                          Download Sample Template (CSV)
+                        </Button>
+                        <Button
+                          variant="outlined"
+                          size="small"
+                          startIcon={<FileDownloadIcon />}
+                          onClick={() => handleDownloadSampleTemplate('xlsx')}
+                          sx={{ textTransform: 'none', borderRadius: '8px', fontWeight: 600, borderColor: '#cbd5e1', color: '#475569' }}
+                        >
+                          Download Sample Template (Excel)
+                        </Button>
+                      </Box>
+                    </Box>
+
+                    <Alert severity="info" sx={{ mb: 3, borderRadius: '10px' }}>
+                      <strong>Bulk Import Info:</strong> All imported users are set to <strong>Active (Enabled)</strong> by default. Strong passwords are auto-generated and sent via <strong>SMS</strong> to each mobile user.
+                    </Alert>
+
+                    <form onSubmit={handleBulkImportSubmit}>
+                      <Box
+                        sx={{
+                          border: '2px dashed #cbd5e1',
+                          borderRadius: '12px',
+                          p: 4,
+                          textAlign: 'center',
+                          backgroundColor: '#f8fafc',
+                          transition: 'all 0.25s ease',
+                          cursor: 'pointer',
+                          '&:hover': { borderColor: '#f26522', backgroundColor: 'rgba(242,101,34,0.02)' }
+                        }}
+                        component="label"
+                      >
+                        <input
+                          type="file"
+                          accept=".csv,.xlsx,.xls,.txt"
+                          hidden
+                          onChange={(e) => setImportFile(e.target.files[0] || null)}
+                        />
+                        <FileUploadIcon sx={{ fontSize: 42, color: '#f26522', mb: 1 }} />
+                        <Typography variant="h6" fontWeight="700" color="#0f172a">
+                          {importFile ? importFile.name : 'Click to select CSV, XLSX, or TXT file'}
+                        </Typography>
+                        <Typography variant="body2" color="#64748b" sx={{ mt: 0.5 }}>
+                          {importFile ? `${(importFile.size / 1024).toFixed(1)} KB` : 'Supports CSV, Excel (.xlsx), or TXT format'}
+                        </Typography>
+                      </Box>
+
+                      <Box display="flex" justifyContent="flex-end" mt={3}>
+                        <Button
+                          type="submit"
+                          variant="contained"
+                          size="large"
+                          disabled={!importFile || importing}
+                          startIcon={importing ? <CircularProgress size={20} color="inherit" /> : <CloudUploadIcon />}
+                          sx={{ ...primaryButtonSx, px: 4 }}
+                        >
+                          {importing ? 'Importing Users...' : 'Upload & Import Users'}
+                        </Button>
+                      </Box>
+                    </form>
+
+                    {importResult && (
+                      <Box mt={3} p={2.5} sx={{ backgroundColor: '#f0fdf4', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
+                        <Typography variant="subtitle1" fontWeight="700" color="#166534">
+                          ✓ Import Summary: {importResult.successCount} Created, {importResult.failedCount} Failed
+                        </Typography>
+                        {importResult.errors && importResult.errors.length > 0 && (
+                          <Box mt={1}>
+                            {importResult.errors.map((err, idx) => (
+                              <Typography key={idx} variant="caption" display="block" color="#b91c1c">
+                                • {err}
+                              </Typography>
+                            ))}
+                          </Box>
+                        )}
+                      </Box>
+                    )}
+                  </CardContent>
+                </Card>
+              </Grid>
+            </Grid>
+          )}
+
+          {/* TAB 2: EXPORT REGISTERED USERS */}
+          {activeTab === 2 && (
+            <Grid container spacing={{ xs: 2, sm: 2.5 }}>
+              <Grid item xs={12}>
+                <Card elevation={0} className="animate-card-in" sx={cardSx}>
+                  <CardContent sx={{ p: { xs: 2, sm: 3, md: 3.5 } }}>
+                    <SectionHeader
+                      icon={<CloudDownloadIcon sx={{ fontSize: 17 }} />}
+                      title="Export Registered Users (CSV / Excel)"
+                    />
+
+                    <Grid container spacing={2.5} alignItems="center" mt={1}>
+                      <Grid item xs={12} sm={6} lg={4}>
+                        <FormControl fullWidth>
+                          <InputLabel>Export Filter Scope</InputLabel>
+                          <Select
+                            value={exportScope}
+                            label="Export Filter Scope"
+                            onChange={(e) => {
+                              setExportScope(e.target.value);
+                              setExportZone('');
+                              setExportCircle('');
+                              setExportSsa('');
+                            }}
+                          >
+                            <MenuItem value="pan_india">Pan-India (All Users)</MenuItem>
+                            <MenuItem value="zone">Zone Level Users</MenuItem>
+                            <MenuItem value="circle">Circle Level Users</MenuItem>
+                            <MenuItem value="ssa">SSA Level Users</MenuItem>
+                          </Select>
+                        </FormControl>
+                      </Grid>
+
+                      {exportScope === 'zone' && (
+                        <Grid item xs={12} sm={6} lg={4}>
+                          <FormControl fullWidth>
+                            <InputLabel>Select Zone</InputLabel>
+                            <Select
+                              value={exportZone}
+                              label="Select Zone"
+                              onChange={(e) => setExportZone(e.target.value)}
+                            >
+                              {(zonesList.length > 0 ? zonesList : ZONES).map((z) => (
+                                <MenuItem key={z} value={z}>{z}</MenuItem>
+                              ))}
+                            </Select>
+                          </FormControl>
+                        </Grid>
+                      )}
+
+                      {exportScope === 'circle' && (
+                        <>
+                          <Grid item xs={12} sm={6} lg={4}>
+                            <FormControl fullWidth>
+                              <InputLabel>Select Zone</InputLabel>
+                              <Select
+                                value={exportZone}
+                                label="Select Zone"
+                                onChange={(e) => {
+                                  setExportZone(e.target.value);
+                                  setExportCircle('');
+                                }}
+                              >
+                                {(zonesList.length > 0 ? zonesList : ZONES).map((z) => (
+                                  <MenuItem key={z} value={z}>{z}</MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          </Grid>
+                          <Grid item xs={12} sm={6} lg={4}>
+                            <FormControl fullWidth disabled={!exportZone}>
+                              <InputLabel>Select Circle</InputLabel>
+                              <Select
+                                value={exportCircle}
+                                label="Select Circle"
+                                onChange={(e) => setExportCircle(e.target.value)}
+                              >
+                                {getCircles(exportZone).map((c) => (
+                                  <MenuItem key={c} value={c}>{c}</MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          </Grid>
+                        </>
+                      )}
+
+                      {exportScope === 'ssa' && (
+                        <>
+                          <Grid item xs={12} sm={4} lg={3}>
+                            <FormControl fullWidth>
+                              <InputLabel>Select Zone</InputLabel>
+                              <Select
+                                value={exportZone}
+                                label="Select Zone"
+                                onChange={(e) => {
+                                  setExportZone(e.target.value);
+                                  setExportCircle('');
+                                  setExportSsa('');
+                                }}
+                              >
+                                {(zonesList.length > 0 ? zonesList : ZONES).map((z) => (
+                                  <MenuItem key={z} value={z}>{z}</MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          </Grid>
+                          <Grid item xs={12} sm={4} lg={3}>
+                            <FormControl fullWidth disabled={!exportZone}>
+                              <InputLabel>Select Circle</InputLabel>
+                              <Select
+                                value={exportCircle}
+                                label="Select Circle"
+                                onChange={(e) => {
+                                  setExportCircle(e.target.value);
+                                  setExportSsa('');
+                                }}
+                              >
+                                {getCircles(exportZone).map((c) => (
+                                  <MenuItem key={c} value={c}>{c}</MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          </Grid>
+                          <Grid item xs={12} sm={4} lg={3}>
+                            <FormControl fullWidth disabled={!exportCircle}>
+                              <InputLabel>Select SSA</InputLabel>
+                              <Select
+                                value={exportSsa}
+                                label="Select SSA"
+                                onChange={(e) => setExportSsa(e.target.value)}
+                              >
+                                {getSsas(exportCircle).map((s) => (
+                                  <MenuItem key={s} value={s}>{s}</MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          </Grid>
+                        </>
+                      )}
+
+                      <Grid item xs={12} display="flex" gap={2} mt={1} flexWrap="wrap">
+                        <Button
+                          variant="contained"
+                          size="large"
+                          startIcon={<FileDownloadIcon />}
+                          onClick={() => handleExportUsersSubmit('csv')}
+                          sx={{ ...primaryButtonSx, px: 3 }}
+                        >
+                          Export Users (CSV)
+                        </Button>
+                        <Button
+                          variant="outlined"
+                          size="large"
+                          startIcon={<FileDownloadIcon />}
+                          onClick={() => handleExportUsersSubmit('xlsx')}
+                          sx={{ textTransform: 'none', borderRadius: '10px', fontWeight: 700, px: 3, borderColor: '#003875', color: '#003875' }}
+                        >
+                          Export Users (Excel)
+                        </Button>
+                      </Grid>
+                    </Grid>
+                  </CardContent>
+                </Card>
+              </Grid>
+            </Grid>
+          )}
+
+          {/* TAB 3: SEARCH & EDIT USER */}
+          {activeTab === 3 && (
+            <Grid container spacing={{ xs: 2, sm: 2.5 }}>
+              <Grid item xs={12}>
+                <Card elevation={0} className="animate-card-in" sx={cardSx}>
+                  <CardContent sx={{ p: { xs: 2, sm: 3, md: 3.5 } }}>
+                    <SectionHeader
+                      icon={<SearchIcon sx={{ fontSize: 17 }} />}
+                      title="Lookup User Profile"
+                    />
+                    <form onSubmit={handleSearchUser} autoComplete="off">
+                      <Grid container spacing={2} alignItems="center">
+                        <Grid item xs={12} sm={8} lg={9}>
+                          <TextField
+                            fullWidth
+                            autoComplete="off"
+                            label="Mobile Number / Username"
+                            placeholder="Enter mobile number e.g. 9493171818"
+                            value={searchUsername}
+                            onChange={(e) => setSearchUsername(e.target.value)}
+                            InputProps={{
+                              startAdornment: (
+                                <InputAdornment position="start">
+                                  <SearchIcon sx={{ color: '#94a3b8', fontSize: 18 }} />
+                                </InputAdornment>
+                              )
+                            }}
+                          />
+                        </Grid>
+                        <Grid item xs={12} sm={4} lg={3}>
+                          <Button
+                            type="submit"
+                            variant="contained"
+                            size="large"
+                            fullWidth
+                            disabled={searching}
+                            className="drishti-press"
+                            startIcon={searching ? <CircularProgress size={18} color="inherit" /> : <SearchIcon />}
+                            sx={{ ...primaryButtonSx, height: 44, px: 2.5 }}
+                          >
+                            {searching ? 'Searching...' : 'Search User'}
+                          </Button>
+                        </Grid>
+                      </Grid>
+                    </form>
+                  </CardContent>
+                </Card>
+              </Grid>
+
+              {/* Edit Form Card */}
+              {editForm && (
+                <Grid item xs={12}>
+                  <Card
+                    elevation={0}
+                    className="animate-card-in"
+                    sx={{
+                      ...cardSx,
+                      border: '1px solid rgba(242, 101, 34, 0.45)',
+                      boxShadow: '0 14px 36px rgba(242, 101, 34, 0.10)'
+                    }}
+                  >
+                    <CardContent sx={{ p: { xs: 2, sm: 3, md: 3.5 } }}>
+                      <Box
+                        display="flex"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        mb={2.5}
+                        flexWrap="wrap"
+                        gap={1.5}
+                      >
+                        <Typography
+                          variant="h6"
+                          fontWeight="700"
+                          sx={{ fontSize: { xs: '1rem', sm: '1.1rem' }, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}
+                        >
+                          Edit Profile &amp; Scope:{' '}
+                          <Chip
+                            label={editForm.username}
+                            color="primary"
+                            sx={{ fontWeight: 700, px: 0.5, backgroundColor: '#f26522', color: '#ffffff' }}
+                          />
+                        </Typography>
+                        <Chip
+                          label={editForm.enabled ? 'Active Account' : 'Account Disabled'}
+                          color={editForm.enabled ? 'success' : 'error'}
+                          variant="outlined"
+                          sx={{ fontWeight: 700 }}
+                        />
+                      </Box>
+
+                      <form onSubmit={handleEditSubmit} autoComplete="off">
+                        <Grid container spacing={{ xs: 2, sm: 2.25 }}>
+                          <Grid item xs={12} sm={4} lg={4}>
+                            <TextField
+                              fullWidth
+                              autoComplete="off"
+                              label="HRMS ID"
+                              value={editForm.hrmsId}
+                              onChange={(e) => handleEditChange('hrmsId', e.target.value)}
+                            />
+                          </Grid>
+
+                          <Grid item xs={12} sm={4} lg={4}>
+                            <TextField
+                              fullWidth
+                              autoComplete="off"
+                              label="Trusted Device ID"
+                              value={editForm.deviceId}
+                              onChange={(e) => handleEditChange('deviceId', e.target.value)}
+                            />
+                          </Grid>
+
+                          <Grid item xs={12} sm={4} lg={4}>
+                            <TextField
+                              fullWidth
+                              type="email"
+                              autoComplete="off"
+                              label="Email Address"
+                              value={editForm.email}
+                              onChange={(e) => handleEditChange('email', e.target.value)}
+                            />
+                          </Grid>
+
+                          <Grid item xs={12} sm={6}>
+                            <TextField
+                              fullWidth
+                              autoComplete="off"
+                              label="First Name"
+                              value={editForm.firstName}
+                              onChange={(e) => handleEditChange('firstName', e.target.value)}
+                            />
+                          </Grid>
+
+                          <Grid item xs={12} sm={6}>
+                            <TextField
+                              fullWidth
+                              autoComplete="off"
+                              label="Last Name"
+                              value={editForm.lastName}
+                              onChange={(e) => handleEditChange('lastName', e.target.value)}
+                            />
+                          </Grid>
+
+                          <Grid item xs={12} sx={{ mt: { xs: 0.5, md: 1 } }}>
+                            <SectionHeader
+                              icon={<MapIcon sx={{ fontSize: 17 }} />}
+                              title="Update Geographic Row-Level Security (RLS) Scope"
+                            />
+                          </Grid>
+
+                          {/* Access Level Selector */}
+                          <Grid item xs={12} sm={6} lg={3}>
+                            <FormControl fullWidth required>
+                              <InputLabel>User Access Level</InputLabel>
+                              <Select
+                                value={editForm.user_level}
+                                label="User Access Level"
+                                onChange={(e) => handleEditChange('user_level', e.target.value)}
+                              >
+                                <MenuItem value="pan_india_user">Pan-India (Unrestricted)</MenuItem>
+                                <MenuItem value="zone_level_user">Zone Level User</MenuItem>
+                                <MenuItem value="circle_level_user">Circle Level User</MenuItem>
+                                <MenuItem value="ssa_level_user">SSA Level User</MenuItem>
+                              </Select>
+                            </FormControl>
+                          </Grid>
+
+                          {/* Zone Picker */}
+                          <Grid item xs={12} sm={6} lg={3}>
+                            <FormControl fullWidth disabled={editForm.user_level === 'pan_india_user'}>
+                              <InputLabel>Allowed Zone</InputLabel>
+                              <Select
+                                value={editForm.zone}
+                                label="Allowed Zone"
+                                onChange={(e) => handleEditChange('zone', e.target.value)}
+                              >
+                                {(zonesList.length > 0 ? zonesList : ZONES).map((z) => (
+                                  <MenuItem key={z} value={z}>
+                                    {z}
+                                  </MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          </Grid>
+
+                          {/* Circle Picker */}
+                          <Grid item xs={12} sm={6} lg={3}>
+                            <FormControl
+                              fullWidth
+                              disabled={editForm.user_level === 'pan_india_user' || editForm.user_level === 'zone_level_user'}
+                            >
+                              <InputLabel>Allowed Circle</InputLabel>
+                              <Select
+                                value={editForm.circle}
+                                label="Allowed Circle"
+                                onChange={(e) => handleEditChange('circle', e.target.value)}
+                              >
+                                {getCircles(editForm.zone).map((c) => (
+                                  <MenuItem key={c} value={c}>
+                                    {c}
+                                  </MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          </Grid>
+
+                          {/* SSA Cascading Picker */}
+                          <Grid item xs={12} sm={6} lg={3}>
+                            <FormControl
+                              fullWidth
+                              disabled={editForm.user_level !== 'ssa_level_user'}
+                            >
+                              <InputLabel>Allowed SSA</InputLabel>
+                              <Select
+                                value={editForm.ssa}
+                                label="Allowed SSA"
+                                onChange={(e) => handleEditChange('ssa', e.target.value)}
+                              >
+                                {getSsas(editForm.circle).map((s) => (
+                                  <MenuItem key={s} value={s}>
+                                    {s}
+                                  </MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          </Grid>
+
+                          {/* Password Reset */}
+                          <Grid item xs={12} sm={6}>
+                            <TextField
+                              fullWidth
+                              type={showResetPassword ? 'text' : 'password'}
+                              autoComplete="new-password"
+                              label="Reset Password (Leave blank to keep unchanged)"
+                              placeholder="e.g. Bsnl@1234"
+                              value={editForm.newPassword}
+                              onChange={(e) => handleEditChange('newPassword', e.target.value)}
+                              FormHelperTextProps={{
+                                style: {
+                                  color: editForm.newPassword ? getPasswordFeedback(editForm.newPassword).color : '#64748b',
+                                  fontWeight: 600,
+                                  fontSize: '0.78rem'
+                                }
+                              }}
+                              helperText={
+                                editForm.newPassword
+                                  ? getPasswordFeedback(editForm.newPassword).message
+                                  : 'Min 8 chars with >=1 uppercase, >=1 number & >=1 special symbol'
+                              }
+                              InputProps={{
+                                startAdornment: (
+                                  <InputAdornment position="start">
+                                    <KeyIcon sx={{ color: '#94a3b8', fontSize: 18 }} />
+                                  </InputAdornment>
+                                ),
+                                endAdornment: (
+                                  <InputAdornment position="end">
+                                    <IconButton
+                                      onClick={() => setShowResetPassword(!showResetPassword)}
+                                      edge="end"
+                                      size="small"
+                                      sx={{ color: '#94a3b8', '&:hover': { color: '#f26522' } }}
+                                    >
+                                      {showResetPassword ? <VisibilityOff sx={{ fontSize: 18 }} /> : <Visibility sx={{ fontSize: 18 }} />}
+                                    </IconButton>
+                                  </InputAdornment>
+                                )
+                              }}
+                            />
+                          </Grid>
+
+                          <Grid item xs={12} sm={6} display="flex" alignItems="center">
+                            <FormControlLabel
+                              sx={{ ml: 0 }}
+                              control={
+                                <Switch
+                                  checked={editForm.enabled}
+                                  onChange={(e) => handleEditChange('enabled', e.target.checked)}
+                                  color="primary"
+                                />
+                              }
+                              label={<Typography variant="body2" fontWeight="600">Account Active / Enabled</Typography>}
+                            />
+                          </Grid>
+
+                          {/* Submit Actions */}
+                          <Grid item xs={12}>
+                            <Divider sx={{ borderColor: '#eef2f7', mb: 2 }} />
+                            <Box display="flex" justifyContent={{ xs: 'stretch', sm: 'flex-end' }}>
+                              <Button
+                                type="submit"
+                                variant="contained"
+                                color="primary"
+                                size="large"
+                                disabled={loading}
+                                className="drishti-press"
+                                startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <EditIcon />}
+                                sx={{ ...primaryButtonSx, width: { xs: '100%', sm: 'auto' } }}
+                              >
+                                {loading ? 'Saving Changes...' : 'Save User Changes'}
+                              </Button>
+                            </Box>
+                          </Grid>
+                        </Grid>
+                      </form>
+                    </CardContent>
+                  </Card>
+                </Grid>
+              )}
+            </Grid>
+          )}
+        </Box>
+      </Box>
+    </ThemeProvider>
+  );
+};
+
+export default DrishtiUserManagement;

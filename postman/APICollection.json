@@ -1,0 +1,3755 @@
+{
+	"info": {
+		"_postman_id": "fc4b88f8-1fa9-4d2b-b7d5-5478215030fd",
+		"name": "block-chain-intrigration-test-api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "42571063",
+		"_collection_link": "https://galactic-flare-241623.postman.co/workspace/New-Team-Workspace~308a3bba-660a-49b0-8c2d-312d5c12f947/collection/42571063-fc4b88f8-1fa9-4d2b-b7d5-5478215030fd?action=share&source=collection_link&creator=42571063"
+	},
+	"item": [
+		{
+			"name": "dealer-management",
+			"item": [
+				{
+					"name": "dealer-creation-test",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    //\"dealerId\": \"123456\",\n    \"firstName\": \"Jithu Reddy\",\n    \"lastName\": \"Gondhi\",\n    \"houseNumber\": \"589-69/85\",\n    \"emailId\": \"raghuredd@gamil.com\",\n    //\"franchiseMsisdn\": \"\",\n    //\"subFranchiseMsisdn\": \"\",\n    \"ctopupMsisdn\": \"8247635297\",\n    \"iccidNumber\": 12344568456,\n    \"mobile\": \"8247765297\",\n    \"dob\": \"18-03-1994\",\n    \"address\": \"palem Kothakota\",\n    \"pincode\": \"509131\",\n    \"dealerType\": 1,\n    //\"dealerLevel\": 3,\n     //\"parentDealerId\": 0,\n    // \"cdt\": \"2024-01-25T12:34:56\",\n    \"createdBy\": \"raghureddy@gmail.com\", //raghureddy@gmail.com\n    //\"mdt\": \"2024-01-25T12:34:56\",\n    //\"updatedBy\": \"\",\n    \"status\": 1,\n    \"circleId\": 2,\n    \"ssaId\": 24,\n    \"category\": 1,\n    \"ipAddress\": \"172.22.9.73\",\n    \"aadhaarId\": \"459408956259\",\n    \"panId\": \"LOKPR8148D\",\n    \"zoneId\": 3\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.200:30023/ctopup-dealer-api/createDealer",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"createDealer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "dealer-creation-test-Bulk",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    //\"dealerId\": \"123456\",\n    \"firstName\": \"Raghav Reddy\",\n    \"lastName\": \"Gondhi\",\n    \"houseNumber\": \"589-69/85\",\n    \"emailId\": \"raghuredd9898@gamil.com\",\n    //\"franchise_id\": \"\",\n    //\"subFranchiseId\": \"\",\n    \"ctopupMsisdn\": \"8247735277\",\n    \"iccidNumber\": 12344568456,\n    \"mobile\": \"8247735277\",\n    \"dob\": \"18-03-1994\",\n    \"address\": \"palem Kothakota\",\n    \"pincode\": \"509131\",\n    \"dealerType\": 1,\n    //\"dealerLevel\": 3,\n     //\"parentDealerId\": 0,\n    // \"cdt\": \"2024-01-25T12:34:56\",\n    \"createdBy\": \"raghureddy@gmail.com\", //raghureddy@gmail.com\n    //\"mdt\": \"2024-01-25T12:34:56\",\n    //\"updatedBy\": \"\",\n    \"status\": 1,\n    \"circleId\": 2,\n    \"ssaId\": 24,\n    \"category\": 1,\n    \"ipAddress\": \"172.22.9.106\",\n    \"aadhaarId\": \"459408956259\",\n    \"panId\": \"LOKPR8148D\",\n    \"zoneId\": 3\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:30023/ctopup-dealer-api/newDealer",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"newDealer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "dealer-details-update-test",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\": 123654,\n    \"dealerCode\": \"BH-Hajipur-123654\",\n    \"firstName\": \"RaghU reddy\",\n    \"lastName\": \"gondhi\",\n    \"houseNumber\": \"2-18,7/56\",\n    \"ctopupMsisdn\": \"9848068982\",\n    // \"iccidNumber\": 21344568595,\n    \"mobile\": \"9848068982\",\n    \"dob\": \"13-07-2000\",\n     //\"franchise_id\": \"0\",\n    //\"subFranchiseId\": \"0\",\n    \"address\": \"khanapur,wanaparthy\",\n    \"pincode\": \"509131\",\n     \"dealerType\": 1,\n     \"dealerLevel\": 1,\n    \"parentDealerId\": 0,\n    //  \"cdt\": \"11-29-2024 15:44:46\",\n    \"createdBy\": \"raghureddy@gmail.com\",\n    //  \"mdt\": null,\n    \"updatedBy\": \"raghureddy@gmail.com\",\n     \"status\": 1,\n     \"emailId\": \"raghureddy198@gamil.com\",\n    \"aadhaarId\": \"459408956259\",\n     \"circleId\": 2,\n     \"ssaId\": 24,\n     \"category\": 1,\n    \"panId\": \"LOKPR8148D\",\n       \"hierarchyCode\": \":123654:0:\",\n    \"ipAddress\": \"172.22.9.73\",\n      \"mPin\": \"rm+hmfIN7YM\",\n      \"oldMpin\": null,\n     \"zoneId\": 3,\n    \"mpinCount\": 0,\n     \"loginStatus\": \"ACTIVE\"\n}\n\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:30023/ctopup-dealer-api/updateDealer",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"updateDealer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "dealer-status-change-test",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30023/ctopup-dealer-api/dealerStatusChange?msisdn=6309&username=raghureddy@gmail.com&status=3",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"dealerStatusChange"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "6309"
+								},
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com"
+								},
+								{
+									"key": "status",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Dealer",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30023/ctopup-dealer-api/dealer/9440000352",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"dealer",
+								"9440000352"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-SubFranchise-Dealer",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30023/ctopup-dealer-api/subFranchise?msisdn=354131",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"subFranchise"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "354131"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Dealer-Status-Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30023/ctopup-dealer-api/dealerStatusCheck?msisdn=8247735277",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"dealerStatusCheck"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "8247735277"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Franchise-Dealer",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30023/ctopup-dealer-api/franchise?msisdn=9848068982",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"franchise"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "9848068982"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Dealer-Original",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30021/ctopup-dealer-api/fetchDealer?mobile=12345678&gui_username=Surya@324",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-dealer-api",
+								"fetchDealer"
+							],
+							"query": [
+								{
+									"key": "mobile",
+									"value": "12345678"
+								},
+								{
+									"key": "gui_username",
+									"value": "Surya@324"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Dealer-For-Hierarchy",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30023/ctopup-dealer-api/dealerWithMobile?msisdn=9632587413&guiUsername=raghureddy@gmail.com",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"dealerWithMobile"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "9632587413"
+								},
+								{
+									"key": "guiUsername",
+									"value": "raghureddy@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User-Zone-Circles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30023/ctopup-dealer-api/getCirclesInfo?hrmsId=91826",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"getCirclesInfo"
+							],
+							"query": [
+								{
+									"key": "hrmsId",
+									"value": "91826"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "QueryApi-Testing",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlLZXkiOiJ0ZXN0aW5nIiwiZXhwIjoxNzQ1ODc4MDgxLCJpYXQiOjE3NDU4MzQ4ODF9.chLclWn5yGGcd3GJRDWHaR0m2GKP9hX8hGs7jSAn_qY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bookmark\": \"\",\n  \"channel\": \"prodchannel\",\n  \"page_size\": \"1\",\n  \"query\":\"{\\\"selector\\\": {\\\"msisdn\\\": \\\"7226835568\\\"}}\"//{\\\"hierarchyCode\\\": \\\":686352:194644:354131\\\"}\n \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.152:31869/dealerInfo/query",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"152"
+							],
+							"port": "31869",
+							"path": [
+								"dealerInfo",
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "QueryApi-Fetch-All-Dealers",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlLZXkiOiJ0ZXN0aW5nIiwiZXhwIjoxNzQ2MTE4MDc2LCJpYXQiOjE3NDYwNzQ4NzZ9.Cfm8apXv74xhfo49fF6bArKMLeiFoL89Dk3yCsR7_v0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "// {\n//   \"bookmark\": \"\",\n//   \"channel\": \"prodchannel\",\n//   \"page_size\": \"1500\",\n//   \"query\":\"{\\\"selector\\\": {}}\"\n// }\n{\n  \"bookmark\": \"\",\n  \"channel\": \"prodchannel\",\n  \"page_size\": \"1500\",\n  \"query\": \"{\\\"selector\\\": {}, \\\"sort\\\": [{\\\"dealerID\\\": \\\"asc\\\"}]}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.152:31869/dealerInfo/query",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"152"
+							],
+							"port": "31869",
+							"path": [
+								"dealerInfo",
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Purge-Dealer",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30023/ctopup-dealer-api/purgeDealer?msisdn=9200001667&username=raghureddy@gmail.com",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"purgeDealer"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "9200001667"
+								},
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Bulk-Purge-Test",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/home/raghu/Downloads/raghu.csv"
+								},
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:30023/ctopup-dealer-api/bulkpurge",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"bulkpurge"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Dealer-List-Chaincode",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlLZXkiOiJ0ZXN0aW5nIiwiZXhwIjoxNzQxMzQ1MzYwLCJpYXQiOjE3NDEzMjM3NjB9.RlJcgPRHDcsfTlwRIV817Ef1XHOOp7vt4ImJJaoItCQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bookmark\": \"\",\n  \"channel\": \"mychannel\",\n  \"page_size\": \"\",\n\"query\": \"{\\\"selector\\\": {\\\"$and\\\": [{\\\"chainCode\\\": {\\\"$regex\\\": \\\".*371915.*\\\"}}, {\\\"chainCode\\\": {\\\"$regex\\\": \\\".*312378.*\\\"}}]}}\"\n//\"query\":\"{\\\"selector\\\": {\\\"$and\\\": [{\\\"chainCode\\\": {\\\"$regex\\\": \\\".*958960.*\\\"}}, {\\\"chainCode\\\": {\\\"$regex\\\": \\\".*302160.*\\\"}}]}}\"\n  //\"query\":\"{\\\"selector\\\": {\\\"chainCode\\\": {\\\"$regex\\\": \\\".*:732433:371915:312378.*\\\"}}}\"//{\\\"chainCode\\\": {$regex: \\\":686352:194644:354131\\\"}} \n\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.152:32577/dealerInfo/query",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"152"
+							],
+							"port": "32577",
+							"path": [
+								"dealerInfo",
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Hierarchy-Change",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30023/ctopup-dealer-api/changeDealerHierarchy?srcMsisdn=2123456789&parentMsisdn=1123456789&guiUsername=pavankalyan@gmail.com",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"changeDealerHierarchy"
+							],
+							"query": [
+								{
+									"key": "srcMsisdn",
+									"value": "2123456789"
+								},
+								{
+									"key": "parentMsisdn",
+									"value": "1123456789"
+								},
+								{
+									"key": "guiUsername",
+									"value": "pavankalyan@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Dealer-Tree-View",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30023/ctopup-dealer-api/dealerList?msisdn=9632587416&username=raghureddy@gmail.com",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"dealerList"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "9632587416"
+								},
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Bulk-Wallets-Fetch",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30023/ctopup-dealer-api/bulkWallets",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30023",
+							"path": [
+								"ctopup-dealer-api",
+								"bulkWallets"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User-Api",
+			"item": [
+				{
+					"name": "Fetch-User",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/getUser/SuperAdmin",
+							"protocol": "https",
+							"host": [
+								"scmgui",
+								"pyrogroup",
+								"com"
+							],
+							"path": [
+								"ctopup-user-api",
+								"ctopup-user-api",
+								"getUser",
+								"SuperAdmin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Gui-User-Create",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"456\",\n    \"hrmsId\": \"456\",\n    \"username\": \"Scmchannelpay008\",\n    \"mobileNumber\": \"8500123007\",\n    \"createdBy\": \"Channelpay007\",\n    \"updatedBy\": null,\n    \"firstName\": \"test\",\n    \"lastName\": \"test\",\n    \"address\": \"hyderabad\",\n    \"status\": 1,\n    \"cdt\": \"05-13-2025 14:52:43\",\n    \"mdt\": \"08-30-2025 12:19:36\",\n    \"roleId\": 6,\n    \"passwordChangeDate\": \"08-28-2025 09:08:50\",\n    \"ssaId\": 20,\n    \"circleId\": 1,\n    \"dob\": \"2000-01-26\",\n    \"password\": \"jC/rN//784H5NxtpeXzz2Q\",\n    \"ipAddress\": \"172.212.134.200\",\n    \"expiredate\": \"2025-10-18T14:52:43.068\",\n    \"userIpAddress\": \"14.194.40.178\",\n    \"loginStatus\": \"1\",\n    \"zoneId\": 3,\n    \"roleName\": null,\n    \"permissions\": {\n        \"roleId\": 6,\n        \"username\": \"Scmchannelpay008\",\n        \"hrmsId\": \"456\",\n        \"roleName\": null,\n        \"dealerPermissions\": 1,\n        \"walletPermissions\": 1,\n        \"userPermissions\": 1,\n        \"commissionPermissions\": 1,\n        \"plansNumberpermissions\": 1,\n        \"reportsPermissions\": 1,\n        \"stockCheck\": 1,\n        \"dealerMpinReset\": 1,\n        \"franchiseAddBalance\": 1,\n        \"bulkRecharge\": 1,\n        \"varepReports\": 1,\n        \"userActivityReports\": 1,\n        \"dealerStatus\": 1,\n        \"cdt\": \"05-13-2025 14:52:43\",\n        \"mdt\": \"08-30-2025 12:19:36\",\n        \"createdBy\": \"Channelpay007\",\n        \"updatedBy\": null,\n        \"ipAddress\": null,\n        \"transactionStatus\": 1,\n        \"topupReversal\": 1\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.22.9.88:30021/ctopup-user-api/usercreation",
+							"protocol": "http",
+							"host": [
+								"172",
+								"22",
+								"9",
+								"88"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-user-api",
+								"usercreation"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Gui-User-Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 404\", function () {",
+									"    pm.expect(pm.response.code).to.eql(404);",
+									"});",
+									"",
+									"",
+									"pm.test(\"Response time is less than 200ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);",
+									"});",
+									"",
+									"",
+									"pm.test(\"Response content type is text/xml\", function () {",
+									"    pm.expect(pm.response.headers.get('Content-Type')).to.eq('text/xml');",
+									"});",
+									"",
+									"",
+									"pm.test(\"Response body is not null\", function () {",
+									"    const responseData = xml2Json(pm.response.text());",
+									"    ",
+									"    pm.expect(responseData).to.not.be.null;",
+									"});",
+									"",
+									"",
+									"pm.test(\"Response follows the expected XML schema format\", function () {",
+									"    const responseData = xml2Json(pm.response.text());",
+									"    ",
+									"    pm.expect(responseData).to.be.an('object');",
+									"    pm.expect(responseData).to.have.property('error'); // Assuming 'error' is a common property in the schema",
+									"    pm.expect(responseData.error).to.have.property('code'); // Assuming 'code' is a property of 'error'",
+									"    pm.expect(responseData.error).to.have.property('message'); // Assuming 'message' is a property of 'error'",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": \"002\",\n    \"hrmsId\": \"002\",\n    \"username\": \"Srinivas\",\n    \"mobileNumber\": \"9491233130\",\n    \"createdBy\": \"SuperAdmin\",\n    \"updatedBy\": \"SuperAdmin\",\n    \"firstName\": \"Srinivas\",\n    \"lastName\": \"Yasala\",\n    \"address\": \"Galaxy\",\n    \"status\": 1,\n    \"cdt\": null,\n    \"mdt\": null,\n    \"roleId\": 6,\n    \"passwordChangeDate\": \"2026-05-18T10:27:04.717200093\",\n    \"ssaId\": 246,\n    \"circleId\": 19,\n    \"dob\": \"2000-01-01\",\n    \"password\": \"zJsNzc3LTfzELBMB4juFqw\",\n    \"ipAddress\": \"172.12.5.134\",\n    \"expiredate\": \"3000-04-25T00:00:00\",\n    \"userIpAddress\": \"172.22.9.10,192.168.1.15,172.12.5.133,172.12.5.134,172.44.0.198\",\n    \"loginStatus\": \"1\",\n    \"zoneId\": 1,\n    \"roleName\": null,\n    \"loginTime\": null,\n    \"logoutTime\": null,\n    \"dateOfDeletion\": null,\n    \"permissions\": {\n        \"roleId\": 6,\n        \"username\": \"Srinivas\",\n        \"hrmsId\": \"002\",\n        \"roleName\": null,\n        \"dealerPermissions\": 1,\n        \"walletPermissions\": 1,\n        \"userPermissions\": 1,\n        \"commissionPermissions\": 1,\n        \"plansNumberpermissions\": 1,\n        \"reportsPermissions\": 1,\n        \"stockCheck\": 1,\n        \"dealerMpinReset\": 1,\n        \"franchiseAddBalance\": 1,\n        \"bulkRecharge\": 1,\n        \"varepReports\": 1,\n        \"userActivityReports\": 1,\n        \"dealerStatus\": 1,\n        \"cdt\": null,\n        \"mdt\": null,\n        \"createdBy\": \"SuperAdmin\",\n        \"updatedBy\": \"SuperAdmin\",\n        \"ipAddress\": null,\n        \"transactionStatus\": 1,\n        \"topupReversal\": 1,\n        \"simSaleUpload\": 1,\n        \"simInventory\": 1,\n        \"pendingClearence\": 1,\n        \"inReconsilation\": 1,\n        \"mobileApp\": 1\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/modifyUser",
+							"protocol": "https",
+							"host": [
+								"scmgui",
+								"pyrogroup",
+								"com"
+							],
+							"path": [
+								"ctopup-user-api",
+								"ctopup-user-api",
+								"modifyUser"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Request",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlLZXkiOiIxM2MxNDZiMi1mZjdlLTQ1Y2MtOGZlMS1lNjkzODM1NGRiMDciLCJleHAiOjE3Mzg5MjY2NDksImlhdCI6MTczODkwNTA0OX0.7iHQO-a1RtYMXCZmkeeC7MptEB2P2jftoE7JiO5kR1A",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"hrmsId\":  \"91826\", //\"81068777\",//   824773\n    \"username\":  \"pavankalyan@gmail.com\", //\"narayana810@gmail.com\" ,//\n    \"password\":\"Pavan@415\" // Pavan@415 Raghu@6633\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:30021/ctopup-user-api/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-user-api",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout Request",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/scmlogout?username=preetham",
+							"protocol": "https",
+							"host": [
+								"scmgui",
+								"pyrogroup",
+								"com"
+							],
+							"path": [
+								"ctopup-user-api",
+								"ctopup-user-api",
+								"scmlogout"
+							],
+							"query": [
+								{
+									"key": "username",
+									"value": "preetham"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change-&-Forget-Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \n    \n    \"hrmsid\":\"78965\",\n    \"username\":\"rajashekar@123\",\n\t\"operation\":\"CHANGE_PASSWORD\",//FORGET_PASSWORD //CHANGE_PASSWORD  no need to send old_password field\n\t\"oldPassword\":\"rrUWO0\",\n\t\"newPassword\":\"Vishnu@12345\"\n    \n}\n\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:30021/ctopup-user-api/changePassword",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-user-api",
+								"changePassword"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ForgetPassword-Validate-GuiUser",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30021/ctopup-user-api/forgetPassword?hrmsId=81213887&username=vishnuvardhan@123",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-user-api",
+								"forgetPassword"
+							],
+							"query": [
+								{
+									"key": "hrmsId",
+									"value": "81213887"
+								},
+								{
+									"key": "username",
+									"value": "vishnuvardhan@123"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GUI-User-Status-Change",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30021/ctopup-user-api/guiUserStatusChange?username=994963&gui_username=824773&status=2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-user-api",
+								"guiUserStatusChange"
+							],
+							"query": [
+								{
+									"key": "username",
+									"value": "994963"
+								},
+								{
+									"key": "gui_username",
+									"value": "824773"
+								},
+								{
+									"key": "status",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User-Status-Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.152:30021/ctopup-user-api/userStatusCheck?username=raghureddy@gmail.com",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"152"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-user-api",
+								"userStatusCheck"
+							],
+							"query": [
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-ScreenPermissions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30021/ctopup-user-api/getPermissions?guiUser=pavankalyan324@gmail.com&modifyUser=Test@324",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-user-api",
+								"getPermissions"
+							],
+							"query": [
+								{
+									"key": "guiUser",
+									"value": "pavankalyan324@gmail.com"
+								},
+								{
+									"key": "modifyUser",
+									"value": "Test@324"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Modify-ScreenPermissions",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n        \"id\": null,\n          \"roleId\": 6,\n        \"username\": \"raghureddy@gmail.com\",\n        \"hrmsId\": \"824773\",\n        \"roleName\": null,\n       // \"dealerPermissions\": 1,\n       // \"walletPermissions\": 1,\n       // \"userPermissions\": 1,\n       // \"commissionPermissions\": 1,\n      //  \"plansNumberpermissions\": 1,\n      //  \"reportsPermissions\": 1,\n        \"stockCheck\": 1,\n        //\"dealerMpinReset\": 1,\n       // \"franchiseAddBalance\": 1,\n      //  \"bulkRecharge\": 1,\n       // \"varepReports\": 1,\n       // \"userActivityReports\": 1,\n       // \"dealerStatus\": 1,\n       // \"cdt\": \"02-10-2025 10:32:17\",\n       // \"mdt\": \"02-10-2025 10:32:17\",\n       // \"createdBy\": \"824773\",\n       // \"updatedBy\": \"\",\n        //\"ipAddress\": null,\n       // \"transactionStatus\": 1,\n       // \"topupReversal\": 1\n    \n        \"dealerPermissions\": 1,\n        \"walletPermissions\": 1,\n        \"userPermissions\": 1,\n        \"commissionPermissions\": 1,\n        \"plansNumberpermissions\": 1,\n        \"reportsPermissions\": 1,\n        \n        \"dealerMpinReset\": 1,\n        \"franchiseAddBalance\": 1,\n        \"bulkRecharge\": 1,\n        \"varepReports\": 1,\n        \"userActivityReports\": 1,\n        \"dealerStatus\": 1,\n        //\"cdt\": \"02-05-2025 18:42:35\",\n        //\"mdt\": \"02-05-2025 18:42:35\",\n        \"createdBy\": \"\",\n        \"updatedBy\": \"\",\n        \"ipAddress\": \"172.22.9.73\",\n        \"transactionStatus\": 1,\n        \"topupReversal\": 1\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:30021/ctopup-user-api/modifyPermissions?guiUser=raghureddy@gmail.com",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-user-api",
+								"modifyPermissions"
+							],
+							"query": [
+								{
+									"key": "guiUser",
+									"value": "raghureddy@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Query-Api",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlLZXkiOiJ0ZXN0aW5nIiwiZXhwIjoxNzQ0MDQwMDUwLCJpYXQiOjE3NDQwMTg0NTB9.zQNeAgbIPcKui50wLMQMceMNt8W24myuoC_A4_glhlE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bookmark\": \"\",\n  \"channel\": \"mychannel\",\n  \"page_size\": \"\",\n  \"query\":\"{\\\"selector\\\": {}}\"\n // \"query\":\"{\\\"selector\\\": {\\\"userName\\\": \\\"raghureddy@gmail.com\\\"}}\"\n \n}  ",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.152:32577/guiUser/query",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"152"
+							],
+							"port": "32577",
+							"path": [
+								"guiUser",
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "VerifyUsername",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30021/ctopup-user-api/fetchusername?username=raghureddy@gmail.com1",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-user-api",
+								"fetchusername"
+							],
+							"query": [
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User-Zone-Circles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30021/ctopup-user-api/getCirclesInfo?hrmsId=824773",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-user-api",
+								"getCirclesInfo"
+							],
+							"query": [
+								{
+									"key": "hrmsId",
+									"value": "824773"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "call-back-Response",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.152:30033/ctopup-callback-api/blockchainResponse?id=35d8cf45-ef38-4723-bef2-08c46ba172b7",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"152"
+							],
+							"port": "30033",
+							"path": [
+								"ctopup-callback-api",
+								"blockchainResponse"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "35d8cf45-ef38-4723-bef2-08c46ba172b7"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "call-back-Response-Testing",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.152:30033/ctopup-callback-api/blockchainResponse?id=fb41a1f6-c3d3-438a-a1b1-755fc7b19ff",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"152"
+							],
+							"port": "30033",
+							"path": [
+								"ctopup-callback-api",
+								"blockchainResponse"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "fb41a1f6-c3d3-438a-a1b1-755fc7b19ff"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-User-For-Modify",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30021/ctopup-user-api/getPermissions?guiUser=pyrogroup@52455&modifyUser=pyroteam@1234",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30021",
+							"path": [
+								"ctopup-user-api",
+								"getPermissions"
+							],
+							"query": [
+								{
+									"key": "guiUser",
+									"value": "pyrogroup@52455"
+								},
+								{
+									"key": "modifyUser",
+									"value": "pyroteam@1234"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "call-back-api",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.152:30033/ctopup-callback-api/blockchainResponse?id=da1f3534-4f19-4132-a615-c35ccaafc922",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"152"
+							],
+							"port": "30033",
+							"path": [
+								"ctopup-callback-api",
+								"blockchainResponse"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "da1f3534-4f19-4132-a615-c35ccaafc922"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Password",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://10.44.24.20/ctopup-franchise-gui/decryption?request=Sg6K6snpnZI",
+							"protocol": "http",
+							"host": [
+								"10",
+								"44",
+								"24",
+								"20"
+							],
+							"path": [
+								"ctopup-franchise-gui",
+								"decryption"
+							],
+							"query": [
+								{
+									"key": "request",
+									"value": "Sg6K6snpnZI"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://10.44.24.25:30001/api/bsnl/upload",
+							"protocol": "http",
+							"host": [
+								"10",
+								"44",
+								"24",
+								"25"
+							],
+							"port": "30001",
+							"path": [
+								"api",
+								"bsnl",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "fetch user by hrnsid",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://scmgui.pyrogroup.com/ctopup-user-api/ctopup-user-api/getHrmsId/123124",
+							"protocol": "https",
+							"host": [
+								"scmgui",
+								"pyrogroup",
+								"com"
+							],
+							"path": [
+								"ctopup-user-api",
+								"ctopup-user-api",
+								"getHrmsId",
+								"123124"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Hrms",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "",
+									"type": "file",
+									"src": "/home/pavan_kalyan/Downloads/BULK RECHARGE.csv"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://10.44.24.29:30029/prepaidRequestBulk",
+							"protocol": "http",
+							"host": [
+								"10",
+								"44",
+								"24",
+								"29"
+							],
+							"port": "30029",
+							"path": [
+								"prepaidRequestBulk"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Stock-Management",
+			"item": [
+				{
+					"name": "Wallet-Adjustment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\"dlr_msisdn\":\"1234567890\",//9632587419 9632587418\n\"adjustment_type\":1,\n\"adjustment_amount\":2000,\n\"wallet_type\":1,\n\"gui_user\":\"Surya@324\",\n\"remarks\":\"testing\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.22.9.103:30026/stock-api/walletAdjustment",
+							"protocol": "http",
+							"host": [
+								"172",
+								"22",
+								"9",
+								"103"
+							],
+							"port": "30026",
+							"path": [
+								"stock-api",
+								"walletAdjustment"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stock-Movement",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"srcMsisdn\":\"9632587412\",\n\t\"destMsisdn\":\"9632587413\", // mpin =453363\n\t\"mpin\":\"797779\",\n\t\"walletType\":0,\n\t\"amount\":20,\n\t\"ipAddress\":\"172.22.9.73\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.200:30026/stock-api/stockMovement",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30026",
+							"path": [
+								"stock-api",
+								"stockMovement"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Wallet-Management",
+			"item": [
+				{
+					"name": "Wallet-Balance-Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30022/wallet-api/walletCheck?msisdn=8864729626&username=raghureddy@gmail.com&wallet_type=Ctopup",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30022",
+							"path": [
+								"wallet-api",
+								"walletCheck"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "8864729626"
+								},
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com"
+								},
+								{
+									"key": "wallet_type",
+									"value": "Ctopup"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Balance-FMIS",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30022/wallet-api/balance?msisdn=9120005002",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30022",
+							"path": [
+								"wallet-api",
+								"balance"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "9120005002"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Dealer-Balance-Chain-1",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30022/wallet-api/walletCheckApp?srcMsisdn=9632587412&destMsisdn=9632587415&walletType=1",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30022",
+							"path": [
+								"wallet-api",
+								"walletCheckApp"
+							],
+							"query": [
+								{
+									"key": "srcMsisdn",
+									"value": "9632587412"
+								},
+								{
+									"key": "destMsisdn",
+									"value": "9632587415"
+								},
+								{
+									"key": "walletType",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Credit",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\":\"32615854\", // 9999999222\n    \"isCredit\":true, \n    \"amount\":50.0, \n    \"transactionType\":1, \n    \"transactionId\":62987075641, \n    \"dest_dealer_id\":0, \n    \"wallet_type\":0, \n    \"commission_type\":1, \n    \"ipAddress\":\"172.22.9.73\", \n    \"mpin\":\"326528\"//966524\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:30022/wallet-api/credit",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30022",
+							"path": [
+								"wallet-api",
+								"credit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Debit",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\":\"32306842\", // 9999999222\n    \"isCredit\":false, \n    \"amount\":50, \n    \"transactionType\":2, \n    \"transactionId\":6298707141, \n    \"dest_dealer_id\":0, \n    \"wallet_type\":1, \n    \"commission_type\":0, \n    \"ipAddress\":\"172.22.9.73\", \n    \"mpin\":\"326528\"//966524\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:30022/wallet-api/debit",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30022",
+							"path": [
+								"wallet-api",
+								"debit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-All-Wallets",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlLZXkiOiJ0ZXN0aW5nIiwiZXhwIjoxNzQ0MDQwMDUwLCJpYXQiOjE3NDQwMTg0NTB9.zQNeAgbIPcKui50wLMQMceMNt8W24myuoC_A4_glhlE",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bookmark\": \"\",\n  \"channel\": \"mychannel\",\n  \"page_size\": \"\",\n  \"query\":\"{\\\"selector\\\": {}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.152:32577/wallet/query",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"152"
+							],
+							"port": "32577",
+							"path": [
+								"wallet",
+								"query"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Balance-With-DealerId",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30022/wallet-api/dealerWallet?dealerId=310881130",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30022",
+							"path": [
+								"wallet-api",
+								"dealerWallet"
+							],
+							"query": [
+								{
+									"key": "dealerId",
+									"value": "310881130"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Plans&Configuration",
+			"item": [
+				{
+					"name": "Postpaid-Commission",
+					"item": [
+						{
+							"name": "Comm-Configuration",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"commissionId\": 2,\n    \"circleId\": 2,\n    \"actualCommission\": 2.6,\n    \"sellerLevel\": 2,\n    \"retailerCommission\": 0.5,\n    \"fraCommission\": 1.2,\n    \"subFraCommission\": 1.0,\n    \"tdsAmount\": 0.5,\n    \"cdt\": \"\",\n    \"mdt\": \"\",\n    \"updateGuiUser\": \"\",\n    \"createdGuiUser\": \"pavankalyan324@gmail.com\",\n    \"ip\": \"172.22.9.73\",\n    \"categoryId\": 2,\n    \"zoneId\": 4,\n    \"dtype\": 1//1-M,2 N, 3 MN\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30024/ctopup-product-api/postpaidCommissionConfig",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30024",
+									"path": [
+										"ctopup-product-api",
+										"postpaidCommissionConfig"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update-Comm-Config",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "\n{\n   \"commissionId\": 2,\n    \"circleId\": 2,\n    \"actualCommission\": 5.6,\n    \"sellerLevel\": 2,\n    \"retailerCommission\": 1.0,\n    \"fraCommission\": 1.0,\n    \"subFraCommission\": 0.5,\n    \"tdsAmount\": 1.0,\n   // \"cdt\": 2025-02-25T12:57:00.230777014,\n    \"mdt\": \"\",\n    \"updateGuiUser\": \"pavankalyan324@gmail.com\",\n    \"createdGuiUser\": \"pavankalyan324@gmail.com\",\n    \"ip\": \"172.22.9.73\",\n    \"categoryId\": 2,\n    \"zoneId\": 3,\n    \"dtype\": 1//1-M,2 N, 3 MN   \n}\n\n//  \"actualCommission\": 2.6,\n//         \"capability\": 1,\n//         \"category\": 2,\n//         \"cdt\": \"2025-02-25T12:57:00.230777014\",\n//         \"circleID\": 2,\n//         \"commissionID\": \"2\",\n//         \"commissionType\": 0,\n//         \"fraCommission\": 1.2,\n//         \"guiUser\": \"pavankalyan324@gmail.com\",\n//         \"ipAddress\": \"0:0:0:0:0:0:0:1\",\n//         \"modifyDate\": \"2025-02-25T12:57:00.230777014\",\n//         \"remarks\": \"Commission configuration for postpaid plans\",\n//         \"retailerCommission\": 0.5,\n//         \"sellerLevel\": 2,\n//         \"status\": 1,\n//         \"subCommission\": 1,\n//         \"tdsAmount\": 0.5,\n//         \"updateGuiUser\": \"pavankalyan324@gmail.com\",\n//         \"zoneID\": 4",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30024/ctopup-product-api/updatePostpaidCommission",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30024",
+									"path": [
+										"ctopup-product-api",
+										"updatePostpaidCommission"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Fetch-Postpaid-Commission",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://172.30.10.200:30024/ctopup-product-api/fetchPostpaidCommission?circleId=10&category=7&sellerLevel=3&username=pavankalyan324@gmail.com",
+									"protocol": "http",
+									"host": [
+										"172",
+										"30",
+										"10",
+										"200"
+									],
+									"port": "30024",
+									"path": [
+										"ctopup-product-api",
+										"fetchPostpaidCommission"
+									],
+									"query": [
+										{
+											"key": "circleId",
+											"value": "10"
+										},
+										{
+											"key": "category",
+											"value": "7"
+										},
+										{
+											"key": "sellerLevel",
+											"value": "3"
+										},
+										{
+											"key": "username",
+											"value": "pavankalyan324@gmail.com"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Testing",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"commissionId\": 5,\n    \"circleId\": 19,\n    \"actualCommission\": 50,\n    \"sellerLevel\": 2,\n    \"retailerCommission\": 10.5,\n    \"fraCommission\": 4.2,\n    \"subFraCommission\": 3.0,\n    \"tdsAmount\": 0.5,\n    \"cdt\": \"\",\n    \"mdt\": \"\",\n    \"updateGuiUser\": \"\",\n    \"createdGuiUser\": \"pavankalyan324@gmail.com\",\n    \"ip\": \"172.22.9.73\",\n    \"categoryId\": 2,\n    \"zoneId\": 1,\n    \"dtype\": 1//1-M,2 N, 3 MN\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://ctopupv2-api-test.pyrogroup.com/ctopup-product-api/postpaidCommissionConfig",
+									"protocol": "https",
+									"host": [
+										"ctopupv2-api-test",
+										"pyrogroup",
+										"com"
+									],
+									"path": [
+										"ctopup-product-api",
+										"postpaidCommissionConfig"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Recharge Plan",
+					"item": [
+						{
+							"name": "Fetch-RechargePlan",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://172.30.10.200:30024/ctopup-product-api/fetchRechargePlan/102731",
+									"protocol": "http",
+									"host": [
+										"172",
+										"30",
+										"10",
+										"200"
+									],
+									"port": "30024",
+									"path": [
+										"ctopup-product-api",
+										"fetchRechargePlan",
+										"102731"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Fetch-RechargePlan-Different",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:30024/ctopup-product-api/rechargePlan?price=49&circleId=1&planType=2",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30024",
+									"path": [
+										"ctopup-product-api",
+										"rechargePlan"
+									],
+									"query": [
+										{
+											"key": "price",
+											"value": "49"
+										},
+										{
+											"key": "circleId",
+											"value": "1"
+										},
+										{
+											"key": "planType",
+											"value": "2"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Denom-Configuration",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n\"rechargePlanName\": \"Standard Plan\",\n  \"planType\":2,\n  \"price\":49,\n // \"validityDesc\": \"9 days\",\n  \"validity\": 9,\n  \"description\": \"This is a standard recharge plan for talktime services.\",\n  \"bundleName\": \"Basic Bundle\",\n  \"bucketId\": \"BUCKET002\",\n  \"faceValue\": 1.3,\n  \"netValue\": 3.2,\n  \"cardGroup\": \"SIM\",\n  \"varepGroup\":\"Bsnl\",\n  \"varepDenom\": 2.0,\n  \"circleId\": 1,\n  \"createdBy\":\"raghureddy@gmail.com\",\n  \"updatedBy\":\"raghureddy@gmail.com\",\n  \"vasDenom\": 2.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30024/ctopup-product-api/saveDenomination",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30024",
+									"path": [
+										"ctopup-product-api",
+										"saveDenomination"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update-Denimination-Configuration",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"rechargePlanId\": 888040,\n    \"rechargePlanName\": \"Standard Plan\",\n    \"price\": 40.0,\n    \"validity\": 14,\n    \"description\": \"This is a standard recharge plan for talktime 14 days services.\",\n    \"cdt\": null,\n    \"createdBy\": \"824773\",\n    \"mdt\": null,\n    \"updatedBy\": \"824773\",\n    \"status\": 1,\n    \"bundleName\": \"Basic Bundle\",\n    \"bucketId\": \"BUCKET002\",\n    \"faceValue\": 1.5,\n    \"netValue\": 3.0,\n    \"cardGroup\": \"SIM\",\n    \"circleId\": 2,\n    \"varepDenom\": 2,\n    \"varepGroup\": \"Bsnl Pyro\",\n    \"vasDenom\": 2,\n    \"inId\": null,\n    \"planType\": 1,\n    \"ipAddress\": \"172.22.9.73\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30024/ctopup-product-api/updateDenomination",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30024",
+									"path": [
+										"ctopup-product-api",
+										"updateDenomination"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Landline-Commission",
+					"item": [
+						{
+							"name": "Landline-Commission-Config",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"commissionId\": 1,\n    \"circleId\": 19,\n    \"commissionAmount\": 25,\n    \"fromAmount\": 14,\n    \"toAmount\": 25.3,\n    \"sellerLevel\": 3,\n    \"retailerCommission\": 3.6,\n    \"fraCommission\": 5.6,\n    \"subFraCommission\": 5.6,\n    \"tdsAmount\": 5.0,\n    //cdt\n    // mdt;\n    //\tupdateGuiUser;\n    \"createdGuiUser\": \"raghureddy@gmail.com\",\n    //ip;\n    \"categoryId\": 1,\n    \"zoneId\": 1,\n    \"dtype\": 1 //1-M ,2-N ,3-MN\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30024/ctopup-product-api/landlineCommissionConfig",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30024",
+									"path": [
+										"ctopup-product-api",
+										"landlineCommissionConfig"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Landline-Commission",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"commissionId\": 1,\n    \"circleId\": 19,\n    \"commissionAmount\": 35,\n    \"fromAmount\": 14,\n    \"toAmount\": 25.3,\n    \"sellerLevel\": 3,\n    \"retailerCommission\": 3.6,\n    \"fraCommission\": 2.6,\n    \"subFraCommission\": 1.6,\n    \"tdsAmount\": 5.0,\n    //cdt\n    // mdt;\n    \"updateGuiUser\":\"raghureddy@gmail.com\",\n    \"createdGuiUser\": \"raghureddy@gmail.com\",\n    //ip;\n    \"categoryId\": 1,\n    \"zoneId\": 1,\n    \"dtype\": 2 //1-M ,2-N ,3-MN\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30024/ctopup-product-api/updateLandlineCommission",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30024",
+									"path": [
+										"ctopup-product-api",
+										"updateLandlineCommission"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Fetch-Landline-Commission",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"commissionId\": 451704,\n    \"circleId\": 1,\n   // \"commissionAmount\": 35,\n    \"fromAmount\": 100,\n    \"toAmount\": 550,\n    \"sellerLevel\": 3,\n    //\"retailerCommission\": 3.6,\n    \"fraCommission\": 6.1,\n    \"subFraCommission\": 4.2,\n    \"tdsAmount\": 3.6,\n    //cdt\n    // mdt;\n    \"updateGuiUser\":\"raghureddy@gmail.com\",\n    \"createdGuiUser\": \"raghureddy@gmail.com\",\n    //ip;\n    \"categoryId\": 1,\n    \"zoneId\": 3,\n    \"dtype\": 1, //1-M ,2-N ,3-MN\n    \"guiUsername\":\"raghureddy@gmail.com\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://172.30.10.200:30024/ctopup-product-api/fetchLandlineCommission",
+									"protocol": "http",
+									"host": [
+										"172",
+										"30",
+										"10",
+										"200"
+									],
+									"port": "30024",
+									"path": [
+										"ctopup-product-api",
+										"fetchLandlineCommission"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Query-Recharge-Plan",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlLZXkiOiJ0ZXN0aW5nIiwiZXhwIjoxNzQwMDY1OTcwLCJpYXQiOjE3NDAwNDQzNzB9.888bPiqDk4WOkv9Bk3l4JdV5ao9KZhYFRXJ41MPD7s8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.152:32577/rechargePlans/query",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"152"
+							],
+							"port": "32577",
+							"path": [
+								"rechargePlans",
+								"query"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Api-Gateway",
+			"item": [
+				{
+					"name": "Fetch-User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30001/ctopup-apigateway/user/ctopup-user-api/getUser/pavankalyan324@gmail.com",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30001",
+							"path": [
+								"ctopup-apigateway",
+								"user",
+								"ctopup-user-api",
+								"getUser",
+								"pavankalyan324@gmail.com"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-User Copy",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30001/ctopup-user-api/getUser/pavankalyan324@gmail.com",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30001",
+							"path": [
+								"ctopup-user-api",
+								"getUser",
+								"pavankalyan324@gmail.com"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Dealer-Custom-Route",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30000/ctopup-apigateway/dealer/ctopup-dealer-api/dealer/354131",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30000",
+							"path": [
+								"ctopup-apigateway",
+								"dealer",
+								"ctopup-dealer-api",
+								"dealer",
+								"354131"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Circles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://ctopupv2-api-test.pyrogroup.com/masterdata-db-api/circles",
+							"protocol": "https",
+							"host": [
+								"ctopupv2-api-test",
+								"pyrogroup",
+								"com"
+							],
+							"path": [
+								"masterdata-db-api",
+								"circles"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-SSA Copy",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30000/ctopup-apigateway/masterdata/masterdata-db-api/ssas?circleId=19",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30000",
+							"path": [
+								"ctopup-apigateway",
+								"masterdata",
+								"masterdata-db-api",
+								"ssas"
+							],
+							"query": [
+								{
+									"key": "circleId",
+									"value": "19"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login-Api",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"hrmsId\":  \"91826\", //\"81068777\",//   824773\n    \"username\":  \"pavankalyan324@gmail.com\", //\"narayana810@gmail.com\" ,//\n    \"password\":\"Pavan@324\" // Pavan@415 Raghu@6633\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.200:30001/ctopup-user-api/login",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30001",
+							"path": [
+								"ctopup-user-api",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Commission",
+			"item": [
+				{
+					"name": "Prepaid-Commission",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"commissionId\": 3,\n   // \"rechargePlanId\": 888040, \"circleID\": 1,\n    \"circleId\": 1,\n    \"sellerCommission\": 1.0,\n    \"fraCommission\": 0.5,\n    \"subCommission\": 0.2,\n    \"tds\": 1.2,\n    \"cdt\": null,\n    \"mdt\": null,\n    \"updateGuiUser\": \"raghureddy@gmail.com\",\n    \"createdGuiUser\": \"raghureddy@gmail.com\",\n    \"ip\": \"172.22.9.73\",\n    \"categoryId\": 1,\n    \"masterCategoryId\": 2,\n    \"dtype\": 1,// 1-M ,2 N ,3 MN\n    \"denomination\": 49,\n    \"commissionType\": 1, // 1 - FRC, 2 - OTF\n    \"status\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:30024/ctopup-product-api/saveCommissionConfig",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30024",
+							"path": [
+								"ctopup-product-api",
+								"saveCommissionConfig"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update-Prepaid-Commission",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"commissionId\": 1,\n    \"rechargePlanId\": 888040,\n    \"circleId\": 1,\n    \"sellerCommission\": 1.5,\n    \"fraCommission\": 0.9,\n    \"subCommission\": 0.7,\n    \"tds\": 2.2,\n    // \"cdt\": null,\n    // \"mdt\": null,\n    \"updateGuiUser\": \"824773\",\n    \"createdGuiUser\": \"824773\",\n    \"ip\": \"172.22.9.73\",\n    \"categoryId\": 1,\n    \"masterCategoryId\": 2,\n    \"dtype\": 1,// 1-M ,2 N ,3 MN\n    \"denomination\": 40,\n    \"commissionType\": 1, // 1 - FRC, 2 - OTF\n    \"status\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:30024/ctopup-product-api/updateCommissionConfig",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30024",
+							"path": [
+								"ctopup-product-api",
+								"updateCommissionConfig"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Prepaid Commission",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:30024/ctopup-product-api/fetchCommission?denomination=324&circleId=19&categoryId=1&commissionType=1&username=raghureddy@gmail.com",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "30024",
+							"path": [
+								"ctopup-product-api",
+								"fetchCommission"
+							],
+							"query": [
+								{
+									"key": "denomination",
+									"value": "324"
+								},
+								{
+									"key": "circleId",
+									"value": "19"
+								},
+								{
+									"key": "categoryId",
+									"value": "1"
+								},
+								{
+									"key": "commissionType",
+									"value": "1"
+								},
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Query-Parameter",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlLZXkiOiJ0ZXN0aW5nIiwiZXhwIjoxNzQxMjc5NDI1LCJpYXQiOjE3NDEyNTc4MjV9.dREB-g4CsN9OuhQTUOaOV3U5PHa_Mx1CDM4fEPjlQBM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bookmark\": \"\",\n  \"channel\": \"mychannel\",\n  \"page_size\": \"\",\n\"query\": \"{\\\"selector\\\": {\\\"$and\\\": [{\\\"rechargePlanID\\\":72},{\\\"circleID\\\":19},{\\\"categoryID\\\":1},{\\\"commissionType\\\":1}]}}\"\n \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.152:32577/prepaidCommissionConfigs/query",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"152"
+							],
+							"port": "32577",
+							"path": [
+								"prepaidCommissionConfigs",
+								"query"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Recharge-Request",
+			"item": [
+				{
+					"name": "Recharge",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\" : 123654,\n    \"srcMsisdn\": \"9848068982\",\n    \"mpin\": \"777777\",\n    \"iccid\": \"8424828842842442\",\n    \"rechargetype\": \"recharge\",\n    \"destMsisdn\": \"8500169854\",//9182643342 ,8500163007\n    \"amount\": \"49\",\n    \"productcode\": \"102731\",\n    \"channelTypeId\" : 3\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.200:30029/ctopup-api/app",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30029",
+							"path": [
+								"ctopup-api",
+								"app"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "masterdata-DB-API's",
+			"item": [
+				{
+					"name": "Fetch-SSA",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/ssas?circleId=16",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"ssas"
+							],
+							"query": [
+								{
+									"key": "circleId",
+									"value": "16"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-SSA-With-Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/ssa/16",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"ssa",
+								"16"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Zones",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/zones",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"zones"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/getCategory",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"getCategory"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Category-with-Id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/category/1",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"category",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Restriction-Circle",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/amountRestriction/5",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"amountRestriction",
+								"5"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Role",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/role/1",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"role",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-DealerType",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/dealerType",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"dealerType"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Circles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/circles",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"circles"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Circle-1",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/circle/19",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"circle",
+								"19"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Zone-Circles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/zonebasedcircles?zoneId=1",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"zonebasedcircles"
+							],
+							"query": [
+								{
+									"key": "zoneId",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "mnp-data",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"msisdn\":\"6300578954\",\n    \"circleId\":19,\n    \"recipientNo\":9874561241564,\n    \"username\":\"raghureddy@gmail.com\",\n    \"zoneId\":1\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/savemnp",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"savemnp"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Modify-Mnp-Data",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"mnpId\":11,\n    \"msisdn\":\"6300578954\",\n    \"circleId\":19,\n    \"recipientNo\":93241564,\n    \"username\":\"raghureddy@gmail.com\",\n    \"zoneId\":1\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/modifyMnpData",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"modifyMnpData"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "number-series",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\"zoneId\":3,\n\"circleId\":2,\n//\"seqNo\":6447,\n\"numberSeries\":\"85011\",\n\"username\":\"raghureddy@gmail.com\",\n\"inId\":1234\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/saveNumberSeries",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"saveNumberSeries"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "NumberSeries-Update",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n        \"numberSeriesId\": 7,\n        \"numberSeries\": \"85011\",\n        \"circleId\": 2,\n        \"zoneId\": 3,\n        \"ipAddress\": \"172.22.9.73\",\n        \"inId\": 644766,\n       // \"cdt\": \"2025-01-31T12:29:46.346612\",\n       // \"mdt\": \"2025-01-31T12:29:46.346641\",\n        \"username\": \"raghureddy@gmail.com\"\n    }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/modifyNumberSeries",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"modifyNumberSeries"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-NumberSeries",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/findNumberSereies?msisdn=85001&username=raghureddy@gmail.com",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"findNumberSereies"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "85001"
+								},
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete-NumberSeries",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/deleteNumberSeries?msisdn=85011&username=raghureddy@gmail.com",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"deleteNumberSeries"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "85011"
+								},
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-Mnpdata",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/findMnpData?msisdn=6300578954&username=raghureddy@gmail.com",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"findMnpData"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "6300578954"
+								},
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete-Mnpdata",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/deleteMnp?msisdn=6300578954&username=raghureddy@gmail.com",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"deleteMnp"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "6300578954"
+								},
+								{
+									"key": "username",
+									"value": "raghureddy@gmail.com"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Fetch-NumberSeries-Extra",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/findNumberSereiesByNumberSereies?numberSeries=85001",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"findNumberSereiesByNumberSereies"
+							],
+							"query": [
+								{
+									"key": "numberSeries",
+									"value": "85001"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sim&Fancy Sale4",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/fetchSaleType?saleType=S",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"fetchSaleType"
+							],
+							"query": [
+								{
+									"key": "saleType",
+									"value": "S"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Franchise-File-Upload",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "data",
+									"value": "{}",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/home/raghu/Franchise.csv"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/franchiseCommission",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"franchiseCommission"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Otp-Generate",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/otpGenerate?msisdn=8247735252&operation=dealer",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"otpGenerate"
+							],
+							"query": [
+								{
+									"key": "msisdn",
+									"value": "8247735252"
+								},
+								{
+									"key": "operation",
+									"value": "dealer"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validate-Otp",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/validateOtp?otp=5557&operation=dealer&msisdn=8247735252",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"validateOtp"
+							],
+							"query": [
+								{
+									"key": "otp",
+									"value": "5557"
+								},
+								{
+									"key": "operation",
+									"value": "dealer"
+								},
+								{
+									"key": "msisdn",
+									"value": "8247735252"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Encryption",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/encryption?request=Raghu@6633",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"encryption"
+							],
+							"query": [
+								{
+									"key": "request",
+									"value": "Raghu@6633"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Decryption-Api",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://172.30.10.200:30011/masterdata-db-api/decryption?request=1p/KplxHC2Q",
+							"protocol": "http",
+							"host": [
+								"172",
+								"30",
+								"10",
+								"200"
+							],
+							"port": "30011",
+							"path": [
+								"masterdata-db-api",
+								"decryption"
+							],
+							"query": [
+								{
+									"key": "request",
+									"value": "1p/KplxHC2Q"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "FMIS -Module",
+			"item": [
+				{
+					"name": "Reports",
+					"item": [
+						{
+							"name": "Reports-Login",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\":\"raghureddy@gmail.com\",\n      \"password\":\"Raghu@6633\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://172.30.10.200:30032/ctopup-reports-api/login",
+									"protocol": "http",
+									"host": [
+										"172",
+										"30",
+										"10",
+										"200"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-reports-api",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Reports-Logout",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\":\"raghureddy@gmail.com\",\n      \"password\":\"Raghu@6633\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://172.30.10.200:30032/ctopup-reports-api/logout?username=pavankalyan@gmail.com",
+									"protocol": "http",
+									"host": [
+										"172",
+										"30",
+										"10",
+										"200"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-reports-api",
+										"logout"
+									],
+									"query": [
+										{
+											"key": "username",
+											"value": "pavankalyan@gmail.com"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Reports-User-Fetch",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\":\"raghureddy@gmail.com\",\n      \"password\":\"Raghu@6633\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://172.30.10.200:30032/ctopup-reports-api/findUser?username=9182643342&guiUsername=raghureddy@gmail.com",
+									"protocol": "http",
+									"host": [
+										"172",
+										"30",
+										"10",
+										"200"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-reports-api",
+										"findUser"
+									],
+									"query": [
+										{
+											"key": "username",
+											"value": "9182643342"
+										},
+										{
+											"key": "guiUsername",
+											"value": "raghureddy@gmail.com"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Reports-User-Statuscheck",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\":\"raghureddy@gmail.com\",\n      \"password\":\"Raghu@6633\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30032/ctopup-reports-api/userStatusCheck?username=raghureddy@gmail.com",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-reports-api",
+										"userStatusCheck"
+									],
+									"query": [
+										{
+											"key": "username",
+											"value": "raghureddy@gmail.com"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "User-Creation-Reports",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n   //  \"userId\": \"8247752\",\n\n  \"username\": \"pavankalyan@gmail.com\",\n  \"mobileNumber\": \"9182643342\",\n  \"createdBy\": \"raghureddy@gmail.com\",//raghureddy@gmail.com\n  \"updatedBy\": \"\",\n  \"firstName\": \"pavan kalyan Reddy\",\n  \"lastName\": \"yarram\",\n  \"address\": \"1-87khanapur atmakur\",\n  \"status\": 1,\n  //\"cdt\": null,\n // \"mdt\": null,\n  \"roleId\": 1,\n  \"ssaId\": 246,\n  \"circleId\": 19,\n  \"dob\": \"1996-10-22\",\n  \"ipAddress\": \"172.22.9.73\",\n  \"userIpAddress\": \"172.22.9.73,172.22.9.59,172.22.9.50\",\n  \"loginStatus\": \"ACTIVE\",\n  \"zoneId\": 3\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30032/ctopup-reports-api/usercreation",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-reports-api",
+										"usercreation"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "User-Update-Reports",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"userId\": 52,\n    \"username\": \"9182643342\",\n    \"mobileNumber\": \"9182643342\",\n    \"createdBy\": \"raghureddy@gmail.com\",\n    \"updatedBy\": \"raghureddy@gmail.com\",\n    \"firstName\": \"pavan kalyan Reddy\",\n    \"lastName\": \"yarram\",\n    \"address\": \"1-87 giddaluru nandayala\",\n    \"status\": 1,\n    \"cdt\": \"04-23-2025 11:58:25\",\n    \"mdt\": \"2025-04-23T15:57:20.889003\",\n    \"roleId\": 1,\n    \"passwordChangeDate\": \"04-23-2025 15:56:29\",\n    \"ssaId\": 245,\n    \"circleId\": 19,\n    \"dob\": \"2000-07-13\",\n    \"password\": \"skzwgFqP3JIAhg9cF+EcIw\",\n    \"ipAddress\": \"0:0:0:0:0:0:0:1\",\n    \"userIpAddress\": \"172.22.9.73,172.22.9.59,172.22.9.50\",\n    \"loginStatus\": \"ACTIVE\",\n    \"zoneId\": 3,\n    \"pincode\": 509131\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30032/ctopup-reports-api/updateReportUser",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-reports-api",
+										"updateReportUser"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "ChangePassword-User",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"pavankalyan@gmail.com\",\n    \"operation\": \"CHANGE_PASSWORD\",//FORGET_PASSWORD ,CHANGE_PASSWORD\n    \"oldPassword\": \"@934rR\",\n    \"newPassword\": \"Pavan@415\",\n    \"ipAddress\": \"172.22.9.73\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30032/ctopup-reports-api/changePassword?username=raghureddy@gmail.com",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-reports-api",
+										"changePassword"
+									],
+									"query": [
+										{
+											"key": "username",
+											"value": "raghureddy@gmail.com"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "UserStatusChagne-Reports",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30032/ctopup-reports-api/userStatusChange?guiUsername=raghureddy@gmail.com&status=1&modifyUsername=pavankalyan@gmail.com",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-reports-api",
+										"userStatusChange"
+									],
+									"query": [
+										{
+											"key": "guiUsername",
+											"value": "raghureddy@gmail.com"
+										},
+										{
+											"key": "status",
+											"value": "1"
+										},
+										{
+											"key": "modifyUsername",
+											"value": "pavankalyan@gmail.com"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Fmis-Gui",
+					"item": [
+						{
+							"name": "Fmis-Login",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"ctopup_msisdn\":\"9632587412\",\n      \"mpin\":\"666666\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://172.30.10.200:30032/ctopup-franchise-gui/franchiseLogin",
+									"protocol": "http",
+									"host": [
+										"172",
+										"30",
+										"10",
+										"200"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-franchise-gui",
+										"franchiseLogin"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change-Mpin",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"ctopupMsisdn\":\"9632587412\",\n      \"oldMpin\":\"797779\",\n    \"newMpin\":\"126543\",\n    \"conformNewMpin\":\"126543\",\n    \"ipAddress\":\"172.22.9.73\"\n     \n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30032/ctopup-franchise-gui/changeMpin",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-franchise-gui",
+										"changeMpin"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Rest-Chain-Mpin",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:30032/ctopup-franchise-gui/resetChainMpin?src_msisdn=9632587412&dest_msisdn=9632587415",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-franchise-gui",
+										"resetChainMpin"
+									],
+									"query": [
+										{
+											"key": "src_msisdn",
+											"value": "9632587412"
+										},
+										{
+											"key": "dest_msisdn",
+											"value": "9632587415"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Fmis-Logout",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:30032/ctopup-franchise-gui/franchiseLogout?ctopupmsisdn=9632587412",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "30032",
+									"path": [
+										"ctopup-franchise-gui",
+										"franchiseLogout"
+									],
+									"query": [
+										{
+											"key": "ctopupmsisdn",
+											"value": "9632587412"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "ChooseNum",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "https://bsnl.fmis.co.in/ctopup-fmis-routes/management/api/premium-numbers/search",
+									"protocol": "https",
+									"host": [
+										"bsnl",
+										"fmis",
+										"co",
+										"in"
+									],
+									"path": [
+										"ctopup-fmis-routes",
+										"management",
+										"api",
+										"premium-numbers",
+										"search"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Bulk-Testing",
+			"item": [
+				{
+					"name": "Bulk-process",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/bulkDealersCreation/process",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"bulkDealersCreation",
+								"process"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Token-GEnerator",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcGlLZXkiOiJ0ZXN0aW5nIiwiZXhwIjoxNzQxMjYyNTgwLCJpYXQiOjE3NDEyNDA5ODB9.ScwYRTv21dNEFyULqqRkHGLBNLpFqqS2NclIj5RfyNA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"apiKey\":\"testing\"//13c146b2-ff7e-45cc-8fe1-e6938354db07\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://172.30.10.152:32577/auth/token",
+					"protocol": "http",
+					"host": [
+						"172",
+						"30",
+						"10",
+						"152"
+					],
+					"port": "32577",
+					"path": [
+						"auth",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Sim Inventory",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/home/pavan_kalyan/Downloads/sample-sim-upload-iccid-only.csv"
+						},
+						{
+							"key": "circleId",
+							"value": "20",
+							"type": "text"
+						},
+						{
+							"key": "franchiseMsisdn",
+							"value": "9876543210",
+							"type": "text"
+						},
+						{
+							"key": "hrmsId",
+							"value": "2222",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "Role@222",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://10.44.24.25:30001/api/bsnl/upload",
+					"protocol": "http",
+					"host": [
+						"10",
+						"44",
+						"24",
+						"25"
+					],
+					"port": "30001",
+					"path": [
+						"api",
+						"bsnl",
+						"upload"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
